@@ -48,6 +48,6 @@
 [음식점]: Specification#음식점
 [메뉴]: Specification#메뉴
 
-## [Specification](Specification]
+## [Specification](Specification)
 
 [Specification 페이지 참조](Specification)
