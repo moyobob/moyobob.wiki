@@ -54,4 +54,4 @@
 
 ## [UI Specification](UI-Specification)
 
-[UI Specification 페이지 참조](UI-Specification))
+[UI Specification 페이지 참조](UI-Specification)
