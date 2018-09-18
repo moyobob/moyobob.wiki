@@ -42,6 +42,8 @@
   - [음식점]과 [메뉴]를 평가하여 다른 사람과 공유
   - 수금하지 못한 금액을 기록하여 한꺼번에 정산
 
+[팟]: Specification#팟
+
 ## [Specification](Specification]
 
 [Specification 페이지 참조](Specification)
