@@ -43,6 +43,10 @@
   - 수금하지 못한 금액을 기록하여 한꺼번에 정산
 
 [팟]: Specification#팟
+[로비]: Specification#로비
+[유저]: Specification#유저
+[음식점]: Specification#음식점
+[메뉴]: Specification#메뉴
 
 ## [Specification](Specification]
 
