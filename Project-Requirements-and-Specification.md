@@ -32,6 +32,8 @@ All revisions before `1.0` will be trimmed at `1.0`
 
 ## Competitive Landscape
 
-## User Stories
+## [User Stories](https://github.com/swsnu/swpp18-team5/wiki/User-Stories)
+
+[페이지 참조](https://github.com/swsnu/swpp18-team5/wiki/User-Stories)
 
 ## User Interface Requirements
