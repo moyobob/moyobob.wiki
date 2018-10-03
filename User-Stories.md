@@ -20,5 +20,5 @@
 [User]: https://github.com/swsnu/swpp18-team5/wiki/Specification#유저
 [Group]: https://github.com/swsnu/swpp18-team5/wiki/Specification#그룹
 [Groups page]: https://github.com/swsnu/swpp18-team5/wiki/UI-Specification#그룹
-[Create Groups page]: https://github.com/swsnu/swpp18-team5/wiki/UI-Specification#그룹-추가
+[Create Group page]: https://github.com/swsnu/swpp18-team5/wiki/UI-Specification#그룹-추가
 
