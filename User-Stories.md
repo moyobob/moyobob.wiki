@@ -2,16 +2,16 @@
 
 [Examples of User Story and Acceptance Test](https://rubygarage.org/blog/clear-acceptance-criteria-and-why-its-important#article_title_5)
 
-[User]: https://github.com/swsnu/swpp18-team5/wiki/Specification#유저
-[Party]: https://github.com/swsnu/swpp18-team5/wiki/Specification#팟
-[Party Leader]: https://github.com/swsnu/swpp18-team5/wiki/Specification#팟장
-[Group]: https://github.com/swsnu/swpp18-team5/wiki/Specification#그룹
-[Restaurant]: https://github.com/swsnu/swpp18-team5/wiki/Specification#음식점
-[Menu]: https://github.com/swsnu/swpp18-team5/wiki/Specification#메뉴
-[Party page]: https://github.com/swsnu/swpp18-team5/wiki/UI-Specification#팟
-[Choosing Restaurant page]: https://github.com/swsnu/swpp18-team5/wiki/UI-Specification#음식점-고르기
-[Groups page]: https://github.com/swsnu/swpp18-team5/wiki/UI-Specification#그룹
-[Create Group page]: https://github.com/swsnu/swpp18-team5/wiki/UI-Specification#그룹-추가
+[User]: Specification#유저
+[Party]: Specification#팟
+[Party Leader]: Specification#팟장
+[Group]: Specification#그룹
+[Restaurant]: Specification#음식점
+[Menu]: Specification#메뉴
+[Party page]: UI-Specification#팟
+[Choosing Restaurant page]: UI-Specification#음식점-고르기
+[Groups page]: UI-Specification#그룹
+[Create Group page]: UI-Specification#그룹-추가
 
 ## 그룹 생성
 
