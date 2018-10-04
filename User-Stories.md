@@ -41,5 +41,5 @@
 1. When I, the [Party Leader], select one of the [Restaurant]
 1. Then the system shows me confirmation pop-up
 1. When I click on confirm
-1. Then the system saves the [Restaurant] to our [Party]
+1. Then the system fixes the [Restaurant] to our [Party]
 1. And the system leads the [Party]'s state to Choosing Menu
