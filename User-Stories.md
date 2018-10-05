@@ -4,6 +4,12 @@
 
 [User]: Specification#유저
 [Party]: Specification#팟
+[Party]: Specification#팟
+[Choosing Restaurant]: Specification#음식점-선정
+[Choosing Menu]: Specification#메뉴-선정
+[Ordering]: Specification#주문
+[Ordered]: Specification#주문-완료
+[Payment and Collection]: Specification#결제-및-수금
 [Party Leader]: Specification#팟장
 [Group]: Specification#그룹
 [Restaurant]: Specification#음식점
@@ -32,7 +38,7 @@
 
 - As a [Party Leader], I want to gather [Restaurant] preference of other [User]s in [Party], so that I can confirm what [Restaurant] to order.
 1. Given that I'm a [Party Leader] already participating in [Party]
-1. And the [Party] I joined is in state of Choosing Restaurant
+1. And the [Party] I joined is in state of [Choosing Restaurant]
 1. When I open the [Party Page]
 1. Then the system leads me to [Choosing Restaurant page]
 1. And the system shows search bar for searching [Restaurant]s
@@ -48,7 +54,7 @@
 * As a [Party Leader], I want to inform to the system that the meal has arrived and designate a [User] who paid for the meal.
 
 1. Given that I am a [Party Leader] already participating in [Party]
-1. And the [Party] I am participating is in state of Ordered
+1. And the [Party] I am participating is in state of [Ordered]
 1. When I open the [Party page]
 1. Then the system shows a button that reads "Arrival Complete"
 1. When I click on that button
@@ -61,7 +67,7 @@
 * As a user who paid for the meal, I want to request a money retrieval.
 
 1. Given that I am a user already participating in [Party]
-1. And the Party I am participating is in state of Payment and Collection
+1. And the Party I am participating is in state of [Payment and Collection]
 1. When I open the [Party Page]
 1. Then the system shows for me buttons that read "Payment Complete" to every other [User]
 1. And the system shows for others the related information
