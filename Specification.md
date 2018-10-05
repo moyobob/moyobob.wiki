@@ -38,10 +38,15 @@ Party
 
 - 상태
   1. [음식점] 선정
+      - Choosing Restaurant
   1. [메뉴] 선정
+      - Choosing Menu
   1. 주문
+      - Ordering
   1. 주문 완료
+      - Ordered
   1. 결제 및 수금
+      - Payment and Collection
   1. [종료](#팟의-종료)
 - 종류
   - 공개 팟
