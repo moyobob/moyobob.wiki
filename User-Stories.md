@@ -44,18 +44,26 @@
 1. Then the system fixes the [Restaurant] to our [Party]
 1. And the system leads the [Party]'s state to Choosing Menu
 
+## 도착 완료
+* As a [Party Leader], I want to inform to the system that the meal has arrived and designate a [User] who paid for the meal.
+
+1. Given that I am a [Party Leader] already participating in [Party]
+1. And the [Party] I am participating is in state of Ordered
+1. When I open the [Party page]
+1. Then the system shows a button that reads "Arrival Complete"
+1. When I click on that button
+1. Then the system shows a list of all [User]s participating in [Party]
+1. When I select a [User] who paid
+1. Then the system requests every [User] except the designated user to send respective amount of money
+
 ## 결제 및 수금
 
 * As a user who paid for the meal, I want to request a money retrieval.
 
 1. Given that I am a user already participating in [Party]
 1. And the Party I am participating is in state of Payment and Collection
-1. When I open the [Party page]
-1. Then the system leads me to Payment and Collection Page
-1. And the system shows a button that reads "Payment Request"
-1. When I click on that button
-1. Then the system requests every [User] except me to send respective amount of money
-1. And the system shows for me buttons that read "Payment Complete" to every other [User]
+1. When I open the [Party Page]
+1. Then the system shows for me buttons that read "Payment Complete" to every other [User]
 1. And the system shows for others the related information
 1. When I click on a "Payment Complete" button of a specific [User]
 1. Then the system hides the request for that [User]
