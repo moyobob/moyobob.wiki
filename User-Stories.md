@@ -31,7 +31,7 @@
 ## 음식점 고르기
 
 - As a [Party Leader], I want to gather [Restaurant] preference of other [User]s in [Party], so that I can confirm what [Restaurant] to order.
-1. Given that I'm a [Party Leader] already participated in [Party]
+1. Given that I'm a [Party Leader] already participating in [Party]
 1. And the [Party] I joined is in state of Choosing Restaurant
 1. When I open the [Party Page]
 1. Then the system leads me to [Choosing Restaurant page]
