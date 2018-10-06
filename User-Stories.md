@@ -51,8 +51,8 @@
 1. And the system leads the [Party]'s state to Choosing Menu
 
 ## 도착 완료
-* As a [Party Leader], I want to inform to the system that the meal has arrived and designate a [User] who paid for the meal.
 
+- As a [Party Leader], I want to inform to the system that the meal has arrived and designate a [User] who paid for the meal.
 1. Given that I am a [Party Leader] already participating in [Party]
 1. And the [Party] I am participating is in state of [Ordered]
 1. When I open the [Party page]
@@ -64,8 +64,7 @@
 
 ## 결제 및 수금
 
-* As a user who paid for the meal, I want to request a money retrieval.
-
+- As a user who paid for the meal, I want to request a money retrieval.
 1. Given that I am a user already participating in [Party]
 1. And the Party I am participating is in state of [Payment and Collection]
 1. When I open the [Party Page]
