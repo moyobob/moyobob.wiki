@@ -31,13 +31,13 @@ Requirements and Specification Document
 
 ## Competitive Landscape
 - SimpleRemittanceApp (e.g.Toss, KakaoPay)
- - differentiated by giving functions for organizing people and decision making(choosing restaurant, menu).
+  - differentiated by giving functions for organizing people and decision making(choosing restaurant, menu).
 
 - DeliveryApp (e.g.Yogiyo, Baemin)
- - differentiated by giving functions for organizing people and collecting a bill.
+  - differentiated by giving functions for organizing people and collecting a bill.
 
 - MessengerApp (e.g.KakaoTalk, Slack)
- - differentiated by giving functions for decision making and collecting a bill.
+  - differentiated by giving functions for decision making and collecting a bill.
 
 ## [User Stories](https://github.com/swsnu/swpp18-team5/wiki/User-Stories)
 
