@@ -4,7 +4,7 @@
 
 [User]: Specification#유저
 [Party]: Specification#팟
-[Party]: Specification#팟
+[Group-Opened Party]: Specification#그룹공개-팟
 [Choosing Restaurant]: Specification#음식점-선정
 [Choosing Menu]: Specification#메뉴-선정
 [Ordering]: Specification#주문
@@ -14,6 +14,8 @@
 [Group]: Specification#그룹
 [Restaurant]: Specification#음식점
 [Menu]: Specification#메뉴
+
+[Start Party page]: UI-Specification#팟-추가
 [Party page]: UI-Specification#팟
 [Choosing Restaurant page]: UI-Specification#음식점-고르기
 [Groups page]: UI-Specification#그룹
@@ -33,6 +35,25 @@
 1. Then the system create a new group with the submitted information
 1. And the system leads me to [Groups page]
 1. Then I can see the created group on the group list
+
+## 팟 만들기
+
+- As a CSE student, I want gather people in CSE room, so that I can eat dinner with them.
+1. Given I am already in CSE room
+1. When I offer people in CSE room to join me and eat together
+1. And I found some people to join me
+1. Then I open Moyobob
+1. When I click the Start Party button
+1. Then the system shows [Start Party page]
+1. When I fill in the party informations
+1. And I set the party as [Group-Opened Party]
+1. And I assign the party as CSE-room [Group]
+1. And I click the Start button
+1. Then the system create a new party with the submitted information
+1. And the system leads me to the [Party page]
+1. When I notify other people that I've created new [Party]
+1. Then the other people open Moyobob
+1. And they join the [Party]
 
 ## 음식점 고르기
 
