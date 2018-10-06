@@ -1,14 +1,11 @@
 # Moyobob
 
 Requirements and Specification Document  
-2018-10-03, version 0.2
+2018-10-08, version 1.0
 
 ## Revisions
 
-All revisions before `1.0` will be trimmed at `1.0`
-
-- 0.1 2018-10-03 - initial version :tada:
-- 0.2 2018-10-03 - Project Abstract 초고
+- 1.0 2018-10-08 - initial document :tada:
 
 ## Project Abstract
 
