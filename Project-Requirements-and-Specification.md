@@ -27,7 +27,7 @@ Requirements and Specification Document
 
 ## Customer
 - __Moyobob__ is a service for people who eat delivery foods everyday in SNU CSE student room. 
-- But we also concern about scalability to other groups like in other departments or circles. __Moyobob__ aims to be a service for everyone who would like to eat delivery foods together.
+- But we also concern about scalability to other groups like other departments or circles. __Moyobob__ aims to be a service for everyone who would like to eat delivery foods together.
 
 ## Competitive Landscape
 
