@@ -26,6 +26,8 @@ Requirements and Specification Document
 웹 서비스 __모여밥__ 은 과방, 동아리방, 연구실 등 에서 사람들이 같이 모여 배달음식을 먹을 때, 사람을 모으고, 메뉴를 정하고, 메뉴를 모아 주문하고, 결제한 사람이 수금하기 쉽도록 하는 서비스를 제공하고자 합니다.
 
 ## Customer
+- __Moyobob__is a service for people who eat delivery foods everyday in SNU CSE student room. 
+- But we also concern about scalability to other groups like in other departments or circles. __Moyobob__ aims to be a service for everyone who would like to eat delivery foods together.
 
 ## Competitive Landscape
 
