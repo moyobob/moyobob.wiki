@@ -1,6 +1,6 @@
 # Moyobob
 
-Requirements and Specification Document  
+Requirements and Specification Document
 2018-10-08, version 1.0
 
 ## Revisions
@@ -42,7 +42,7 @@ Web service __Moyobob__ aims to offer services that ease the procedure of gather
 웹 서비스 __모여밥__ 은 과방, 동아리방, 연구실 등 에서 사람들이 같이 모여 배달음식을 먹을 때, 사람을 모으고, 메뉴를 정하고, 메뉴를 모아 주문하고, 결제한 사람이 수금하기 쉽도록 하는 서비스를 제공하고자 합니다.
 
 ## Customer
-- __Moyobob__ is a service for people who eat delivery foods everyday in SNU CSE student room. 
+- __Moyobob__ is a service for people who eat delivery foods everyday in SNU CSE student room.
 - But we also concern about scalability to other groups like other departments or circles. __Moyobob__ aims to be a service for everyone who would like to eat delivery foods together.
 
 ## Competitive Landscape
@@ -60,3 +60,5 @@ Web service __Moyobob__ aims to offer services that ease the procedure of gather
 [페이지 참조](https://github.com/swsnu/swpp18-team5/wiki/User-Stories)
 
 ## User Interface Requirements
+
+![Storyboard](storyboard.png)
