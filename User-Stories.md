@@ -71,6 +71,22 @@
 1. Then the system fixes the [Restaurant] to our [Party]
 1. And the system leads the [Party]'s state to Choosing Menu
 
+## 메뉴 고르기
+
+- As a [Party] member, I want to select a [Menu] for myself
+1. Given that I'm a [Party] member already participating in [Party]
+1. And the [Party] I am participating is in the state of [Choosing Menu]
+1. When I open the [Party Page]
+1. Then the system leads me to [Choosing Menu page]
+1. And the system shows boxes for each menu which has menu name, select box for quantity and OK button.
+1. When I choose a [Menu] and quantity, I click OK button
+1. Then the system shows me assign pop-up
+1. I can assign the menu for myself or friend or all members in the [Party]
+1. When I assign the menu for myself and click OK button
+1. Then the system shows me the present situation which tells me what I choose and how much I have to pay, what other members choose and total amount. 
+1. When all member finish to choose menu, the [Party Leader] ends the state by clicking next state button
+1. And the system leads the [Party]'s state to ordering
+
 ## 도착 완료
 
 - As a [Party Leader], I want to inform to the system that the meal has arrived and designate a [User] who paid for the meal.
