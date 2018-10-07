@@ -21,7 +21,7 @@
 [Groups page]: UI-Specification#그룹
 [Create Group page]: UI-Specification#그룹-추가
 
-## 그룹 생성
+## Creating Group
 
 - As a [User], I want to create a new [Group], so that I can invite people to my group.
 1. Given that I'm a registered user
@@ -36,7 +36,7 @@
 1. And the system leads me to [Groups page]
 1. Then I can see the created group on the group list
 
-## 팟 만들기
+## Starting a new Party
 
 - As a CSE student, I want gather people in CSE room, so that I can eat dinner with them.
 1. Given I am already in CSE room
@@ -55,7 +55,7 @@
 1. Then the other people open Moyobob
 1. And they join the [Party]
 
-## 음식점 고르기
+## Choosing Restaurant
 
 - As a [Party Leader], I want to gather [Restaurant] preference of other [User]s in [Party], so that I can confirm what [Restaurant] to order.
 1. Given that I'm a [Party Leader] already participating in [Party]
@@ -71,7 +71,7 @@
 1. Then the system fixes the [Restaurant] to our [Party]
 1. And the system leads the [Party]'s state to Choosing Menu
 
-## 메뉴 고르기
+## Choosing Menus
 
 - As a [Party] member, I want to select a [Menu] for myself
 1. Given that I'm a [Party] member already participating in [Party]
@@ -87,7 +87,7 @@
 1. When all member finish to choose menu, the [Party Leader] ends the state by clicking next state button
 1. And the system leads the [Party]'s state to ordering
 
-## 도착 완료
+## After the delivery arrived
 
 - As a [Party Leader], I want to inform to the system that the meal has arrived and designate a [User] who paid for the meal.
 1. Given that I am a [Party Leader] already participating in [Party]
@@ -99,7 +99,7 @@
 1. When I select a [User] who paid
 1. Then the system requests every [User] except the designated user to send respective amount of money
 
-## 결제 및 수금
+## Payment and Collection
 
 - As a user who paid for the meal, I want to request a money retrieval.
 1. Given that I am a user already participating in [Party]
