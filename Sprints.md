@@ -1,8 +1,8 @@
 # Sprint 1
 ## Major Difficulties
-* UI Design. The screens we have to make are far many as we expected.
-* Range covered by the project. Situations like restaurant conflicts, menu conflicts and designation of person who pays for the meal are happening everyday, and are we covering (possibly not happened so far) all situations?
-* Role distributing
+* **UI Design.** The screens we have to make are far many as we expected.
+* **Range covered by the project.** Situations like restaurant conflicts, menu conflicts and designation of person who pays for the meal are happening everyday, and are we covering (possibly not happened so far) all situations? We concluded that we aim to cover everything possible, but considering these situations are happening all the time we first focus on the mandatory features to test early.
+* **Role distributing.**
 
 ## Contributions
 We altogether discussed what to cover in our project and what to write for the specification. Followings are the main writers of each section of the requirements and specifications:
