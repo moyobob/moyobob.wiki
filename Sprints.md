@@ -5,10 +5,11 @@
 * Role distributing
 
 ## Contributions
-We altogether discussed what to cover in our project and what to write for the specification. Followings are the main writers of each section:
-* Project Abstract
-* Customer
-* Competitive Landscape
-* User Stories
-* UI Requirements
-Sprint Report
+We altogether discussed what to cover in our project and what to write for the specification. Followings are the main writers of each section of the requirements and specifications:
+* Project Abstract: Yeonghyeon Kim, Kangwook Lee
+* Customer: Hyemin Kim
+* Competitive Landscape: Hyemin Kim
+* User Stories: Kangwook Lee, Yeonghyeon Kim, Hyemin Kim, Hyunsuk Choo
+* UI Requirements drawing: Hyunsuk Choo
+
+Sprint Report is written by Yeonghyeon Kim.
