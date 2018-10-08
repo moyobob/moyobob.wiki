@@ -6,6 +6,7 @@
 
 ## Contributions
 We altogether discussed what to cover in our project and what to write for the specification. Followings are the main writers of each section of the requirements and specifications:
+
 * Project Abstract: Yeonghyeon Kim, Kangwook Lee
 * Customer: Hyemin Kim
 * Competitive Landscape: Hyemin Kim
