@@ -5,8 +5,10 @@
 * Role distributing
 
 ## Contributions
+We altogether discussed what to cover in our project and what to write for the specification. Followings are the main writers of each section:
 * Project Abstract
 * Customer
 * Competitive Landscape
 * User Stories
 * UI Requirements
+Sprint Report
