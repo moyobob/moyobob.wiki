@@ -32,6 +32,13 @@ Version 1.0
 
 팟 상태와 같은 정보는 유저의 입력에 따라 빠르게 변하고, 또 빠르게 변한 정보를 같은 파티에 속한 다른 유저들에게 real-time으로 업데이트해주어야 하기 때문에, Websocket과 Cache를 사용하기로 결정했다.
 
+### Frontend Architecture
+
+![Frontend Architecture](frontend-architecture.png)
+
+- Websocket with rxjs
+- Angular's Service-Component system
+
 ## Implementation Plan
 
 ## Testing Plan
