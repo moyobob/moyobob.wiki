@@ -10,9 +10,9 @@ Version 1.0
 
 ## System Architecture
 
-### Overall System Architecture
+### Deployment Architecture
 
-![System Architecture](system-architecture.png)
+![Deployment Architecture](deployment-architecture.png)
 
 - Docker and docker-compose for deploying
   - Easy to deploy
