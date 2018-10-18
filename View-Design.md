@@ -1,4 +1,4 @@
-# View Specification
+# View Design
 
 화면의 구성과 각 화면에서 볼 수 있는 정보, 넘어갈 수 있는 다른 화면 등을 정리
 
