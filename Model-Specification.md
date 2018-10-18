@@ -1,6 +1,4 @@
-# Specification
-
-서비스에서 접하는 각종 용어와 기능의 정의 및 기획 등
+# Model Specification
 
 - [팟](#%ED%8C%9F)
   - [팟의 상태](#%ED%8C%9F%EC%9D%98-%EC%83%81%ED%83%9C)
