@@ -43,4 +43,83 @@ We decided to show information like party status, which needs to interact and be
 
 ## Implementation Plan
 
+### Basic Project Structure
+
+#### Frontend Project
+
+- Task
+  1. Make new Angular Frontend Project
+  1. Enter basic informations of our Service (e.g. name)
+  1. Generate Angular services and components including routing module
+- Iteration
+  - Sprint 3
+- Time Estimated
+  - 2 hours
+
+#### Backend Project
+
+- Task
+  1. Make new Django Backend Project
+  1. Enter basic informations of our Service (e.g. name)
+  1. Generate Django apps, models and controllers
+  1. Generate and migrate database
+  1. If possible, generate Websocket app, too
+- Iteration
+  - Sprint 3
+- Time Estimated
+  - 2 hours
+
+#### Basic Deployment Settings
+
+- Task
+  1. Write basic Dockerfile for Django application
+  1. Write docker-compose wrapping Django, Caddy, and PostgreSQL containers
+  1. Write CI configuration for Travis-CI
+  1. If possible, write automatic deployment script for Angular application
+- Iteration
+  - Sprint 3
+- Time Estimated
+  - 4 hours
+
+### Sign up and in
+
+#### User Model
+
+- Task
+  1. Generate User model consisting of ID, name, and password
+  1. Implement authentification with user ID and password
+- Iteration
+  - Sprint 3
+- Time Estimated
+  - 4 hours
+
+#### Login View
+
+- Task
+  1. Generate Login component and User Service
+  1. Implement Login request in User service
+  1. Implement Login view in Login component
+- Iteration
+  - Sprint 3
+- Time Estimated
+  - 3 hours
+
+### Party
+
+#### Party Model
+
+- Task
+  1. Generate Party model consisting of name, leader, and members
+  1. Implement Creating Party request
+  1. Implement Listing Party request
+  1. Implement Joining Party request
+- Iteration
+  - Sprint 3
+- Time Estimated
+  - 4 hours
+
+#### Making Party
+
+TODO:
+
 ## Testing Plan
