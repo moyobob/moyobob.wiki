@@ -1,6 +1,6 @@
 # Moyobob
 
-Design and Planning Document
+Design and Planning Document  
 2018/10/22,
 Version 1.0
 
@@ -30,8 +30,6 @@ Version 1.0
 - Websocket with [Django Channels](https://channels.readthedocs.io/en/latest/)
 - Cache with [Redis](https://redis.io/)
 
-팟 상태와 같은 정보는 유저의 입력에 따라 빠르게 변하고, 또 빠르게 변한 정보를 같은 파티에 속한 다른 유저들에게 real-time으로 업데이트해주어야 하기 때문에, Websocket과 Cache를 사용하기로 결정했다.
-
 We decided to show information like party status, which needs to interact and be notified to users as they change the information, using Websocket and Cache.
 
 ### Frontend Architecture
@@ -54,7 +52,7 @@ We decided to show information like party status, which needs to interact and be
 - Iteration
   - Sprint 3
 - Time Estimated
-  - 2 hours
+  - 1 hours
 
 #### Backend Project
 
@@ -67,7 +65,7 @@ We decided to show information like party status, which needs to interact and be
 - Iteration
   - Sprint 3
 - Time Estimated
-  - 2 hours
+  - 1 hours
 
 #### Basic Deployment Settings
 
@@ -79,7 +77,7 @@ We decided to show information like party status, which needs to interact and be
 - Iteration
   - Sprint 3
 - Time Estimated
-  - 4 hours
+  - 2 hours
 
 ### Sign up and Sign in
 
@@ -110,9 +108,9 @@ We decided to show information like party status, which needs to interact and be
 
 - Task
   1. Generate Party model consisting of name, leader, and members
-  1. Implement Creating Party request
-  1. Implement Listing Party request
-  1. Implement Joining Party request
+  1. Implement Creating Party API
+  1. Implement Listing Party API
+  1. Implement Joining Party API
 - Iteration
   - Sprint 3
 - Time Estimated
@@ -121,18 +119,24 @@ We decided to show information like party status, which needs to interact and be
 #### Making Party
 
 - Task
-  1. Generate Party component and User Service
-  1. Implement Creating Party request in User Service
-  1. Implement Listing Party request in User Service
-  1. Implement Joining Party request in User Service
+  1. Generate Party component and Party Service
+  1. Implement Creating Party request in Party Service
   1. Implement Party view in Party component
 - Iteration
   - Sprint 3
 - Time Estimated
   - 4 hours
 
-### Group
+#### Joining Party
 
-TODO:
+- Task
+  1. Generate Lobby component
+  1. Implement Listing Party request in Party Service
+  1. Implement Joining Party request in Party Service
+  1. Implement Lobby view
+- Iteration
+  - Sprint 3
+- Time Estimated
+  - 4 hours
 
 ## Testing Plan
