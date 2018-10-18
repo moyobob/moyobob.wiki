@@ -81,13 +81,13 @@ We decided to show information like party status, which needs to interact and be
 - Time Estimated
   - 4 hours
 
-### Sign up and in
+### Sign up and Sign in
 
 #### User Model
 
 - Task
   1. Generate User model consisting of ID, name, and password
-  1. Implement authentification with user ID and password
+  1. Implement authentication with user ID and password
 - Iteration
   - Sprint 3
 - Time Estimated
@@ -119,6 +119,19 @@ We decided to show information like party status, which needs to interact and be
   - 4 hours
 
 #### Making Party
+
+- Task
+  1. Generate Party component and User Service
+  1. Implement Creating Party request in User Service
+  1. Implement Listing Party request in User Service
+  1. Implement Joining Party request in User Service
+  1. Implement Party view in Party component
+- Iteration
+  - Sprint 3
+- Time Estimated
+  - 4 hours
+
+### Group
 
 TODO:
 
