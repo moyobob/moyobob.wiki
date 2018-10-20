@@ -140,3 +140,32 @@ We decided to show information like party status, which needs to interact and be
   - 4 hours
 
 ## Testing Plan
+- Unit Testing
+
+We will test every components and modules as implementation progreses. We will use following frameworks and expect the code coverage is over 70%. 
+
+-Angular2: Jasmine & Karma
+
+-Django: Python unit test
+
+- Functional Testing
+
+We will test all APIs by following frameworks. Since we use WebSocket, we will also make functional testing for that protocol.
+
+-Angular2: Jasmine & Karma
+
+-Django: Python unit test
+
+-WebSocket protocol: Python unit test
+
+- Acceptance & Integration Testing
+
+As the goal of our project is to solve the real issues in CSE club room, we would make much importance of beta testing. We will perform it by the help of our expected users, CSE students who tries to order delivery food in CSE club room.
+
+Since we use WebSocket API, providing mocks is hard. So we will do integration testing just like functional test which the mock does not exist. We will check front and backend integrated well.
+
+-Acceptance(Beta): by CSE students who tries to order delivery food
+
+-Angular2: Jasmine & Karma
+
+-Django: Python unit test
