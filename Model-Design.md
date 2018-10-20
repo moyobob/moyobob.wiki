@@ -19,7 +19,6 @@ Models stored in SQL Database
 ### Party
 
 - name: string
-- description: string
 - status: id of [PartyStatus]
 - type: [PartyType]
 - location: string
