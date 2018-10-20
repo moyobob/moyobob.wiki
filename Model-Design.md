@@ -96,6 +96,7 @@ PartyStatus is stored in Cache, not DB
 - type: [PartyStatusType]
 - restaurant: id of [Restaurant] (Nullable)
 - members: list of [User]'s id
+- member_count: integer
 - menus: map of [User]'s id and [Menu]'s id
 
 ### PartyStatusType
