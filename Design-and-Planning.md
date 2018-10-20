@@ -47,25 +47,25 @@ We decided to show information like party status, which needs to interact and be
 
 - Task
   1. Make new Angular Frontend Project
-  1. Enter basic informations of our Service (e.g. name)
-  1. Generate Angular services and components including routing module
+  1. Enter basic information of our Service (e.g. name)
+  1. Generate Angular services and components including a routing module
 - Iteration
   - Sprint 3
 - Time Estimated
-  - 1 hours
+  - 1 hour
 
 #### Backend Project
 
 - Task
   1. Make new Django Backend Project
-  1. Enter basic informations of our Service (e.g. name)
+  1. Enter basic information of our Service (e.g. name)
   1. Generate Django apps, models and controllers
   1. Generate and migrate database
   1. If possible, generate Websocket app, too
 - Iteration
   - Sprint 3
 - Time Estimated
-  - 1 hours
+  - 1 hour
 
 #### Basic Deployment Settings
 
@@ -140,32 +140,28 @@ We decided to show information like party status, which needs to interact and be
   - 4 hours
 
 ## Testing Plan
-- Unit Testing
 
-We will test every components and modules as implementation progreses. We will use following frameworks and expect the code coverage is over 70%. 
+### Unit Testing
 
--Angular2: Jasmine & Karma
+We will test every components and modules as implementation progresses. We will use the following frameworks and expect the code coverage is over 70%. 
 
--Django: Python unit test
+- Angular2: Jasmine & Karma
+- Django: Python unit test
 
-- Functional Testing
+### Functional Testing
 
 We will test all APIs by following frameworks. Since we use WebSocket, we will also make functional testing for that protocol.
 
--Angular2: Jasmine & Karma
+- Angular2: Jasmine & Karma
+- Django: Python unit test
+- WebSocket protocol: Python unit test
 
--Django: Python unit test
+### Acceptance & Integration Testing
 
--WebSocket protocol: Python unit test
-
-- Acceptance & Integration Testing
-
-As the goal of our project is to solve the real issues in CSE club room, we would make much importance of beta testing. We will perform it by the help of our expected users, CSE students who tries to order delivery food in CSE club room.
+As the goal of our project is to solve the real issues in the CSE club room, we would make much importance of beta testing. We will perform it with the help of our expected users, CSE students who try to order delivery food in CSE club room.
 
 Since we use WebSocket API, providing mocks is hard. So we will do integration testing just like functional test which the mock does not exist. We will check front and backend integrated well.
 
--Acceptance(Beta): by CSE students who tries to order delivery food
-
--Angular2: Jasmine & Karma
-
--Django: Python unit test
+- Acceptance(Beta): by CSE students who try to order delivery food
+- Angular2: Jasmine & Karma
+- Django: Python unit test
