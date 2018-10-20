@@ -92,7 +92,7 @@ Models stored in Redis Cache
 
 PartyStatus is stored in Cache, not DB
 
-- id: unique identifier
+- _key_: id of [Party]
 - type: [PartyStatusType]
 - restaurant: id of [Restaurant] (Nullable)
 - members: list of [User]'s id
