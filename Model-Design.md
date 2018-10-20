@@ -2,8 +2,6 @@
 
 [Party]: #party
 [PartyType]: #partytype
-[PartyStatus]: #partystatus
-[PartyStatusType]: #partystatustype
 [Group]: #group
 [GroupType]: #grouptype
 [GroupPublicity]: #grouppublicity
@@ -11,8 +9,14 @@
 [Account]: #account
 [Restaurant]: #restaurant
 [Menu]: #menu
+[PartyStatus]: #partystatus
+[PartyStatusType]: #partystatustype
 
-## Party
+## In DB
+
+Models stored in SQL Database
+
+### Party
 
 - name: string
 - description: string
@@ -20,7 +24,7 @@
 - type: [PartyType]
 - leader: ForeignKey of [User]
 
-## PartyType
+### PartyType
 
 extends SmallIntegerField, and works like enum
 
@@ -29,7 +33,62 @@ extends SmallIntegerField, and works like enum
   - `1`: Group-Opened Party
   - `2`: Closed Party
 
-## PartyStatus
+### Group
+
+- name: string
+- description: string
+- type: [GroupType]
+- leader: ForeignKey of [User]
+- members: ForeignKey of [User] (ManyToMany)
+
+### GroupType
+
+extends SmallIntegerField, and works like enum
+
+- values
+  - `0`: Public
+  - `1`: Private
+
+### GroupPublicity
+
+extends SmallIntegerField, and works like enum
+
+- values
+  - `0`: Free
+  - `1`: Admission Needed
+
+### User
+
+- id: string
+- username: string
+- email: string
+- phone: string (Nullable)
+- accounts: ForeignKey of [Account] (ManyToOne) (Nullable)
+
+### Account
+
+- name: string
+- bank: string
+- account: string
+
+### Restaurant
+
+- name: string
+- category: [Category]
+- phone: string
+- service_time: ?
+- menus: ForeignKey of [Menu] (ManyToMany)
+
+### Menu
+
+- name: string
+- price: integer
+
+## In Cache
+
+Models stored in Redis Cache
+
+### PartyStatus
 
 PartyStatus is stored in Cache, not DB
 
@@ -39,7 +98,7 @@ PartyStatus is stored in Cache, not DB
 - members: list of [User]'s id
 - menus: map of [User]'s id and [Menu]'s id
 
-## PartyStatusType
+### PartyStatusType
 
 extends integer, and works like enum
 
@@ -49,54 +108,3 @@ extends integer, and works like enum
   - `2`: Ordering
   - `3`: Ordered
   - `4`: Payment and Collection
-
-## Group
-
-- name: string
-- description: string
-- type: [GroupType]
-- leader: ForeignKey of [User]
-- members: ForeignKey of [User] (ManyToMany)
-
-## GroupType
-
-extends SmallIntegerField, and works like enum
-
-- values
-  - `0`: Public
-  - `1`: Private
-
-## GroupPublicity
-
-extends SmallIntegerField, and works like enum
-
-- values
-  - `0`: Free
-  - `1`: Admission Needed
-
-## User
-
-- id: string
-- username: string
-- email: string
-- phone: string (Nullable)
-- accounts: ForeignKey of [Account] (ManyToOne) (Nullable)
-
-## Account
-
-- name: string
-- bank: string
-- account: string
-
-## Restaurant
-
-- name: string
-- category: [Category]
-- phone: string
-- service_time: ?
-- menus: ForeignKey of [Menu] (ManyToMany)
-
-## Menu
-
-- name: string
-- price: integer
