@@ -24,7 +24,7 @@ Models stored in SQL Database
 - location: string
 - leader: ForeignKey of [User]
 
-### PartyType
+#### PartyType
 
 extends SmallIntegerField, and works like enum
 
@@ -41,7 +41,7 @@ extends SmallIntegerField, and works like enum
 - leader: ForeignKey of [User]
 - members: ForeignKey of [User] (ManyToMany)
 
-### GroupType
+#### GroupType
 
 extends SmallIntegerField, and works like enum
 
@@ -49,7 +49,7 @@ extends SmallIntegerField, and works like enum
   - `0`: Public
   - `1`: Private
 
-### GroupPublicity
+#### GroupPublicity
 
 extends SmallIntegerField, and works like enum
 
@@ -63,9 +63,11 @@ extends SmallIntegerField, and works like enum
 - username: string
 - email: string
 - phone: string (Nullable)
-- accounts: ForeignKey of [Account] (ManyToOne) (Nullable)
+- accounts: [Account]
 
-### Account
+#### Account
+
+custom field
 
 - name: string
 - bank: string
@@ -99,7 +101,7 @@ PartyStatus is stored in Cache, not DB
 - member_count: integer
 - menus: map of [User]'s id and [Menu]'s id
 
-### PartyStatusType
+#### PartyStatusType
 
 extends integer, and works like enum
 
@@ -109,3 +111,21 @@ extends integer, and works like enum
   - `2`: Ordering
   - `3`: Ordered
   - `4`: Payment and Collection
+
+## API
+
+### RESTful API
+
+| Model   | API              | GET                        | POST               | PUT                  | DELETE        |
+| ------- | ---------------- | -------------------------- | ------------------ | -------------------- | ------------- |
+| [Party] | `/api/party`     | Get list of parties        | Create a new party | X                    | X             |
+|         | `/api/party/:id` | Get Websocket URL of party | X                  | X                    | End the party |
+| [Group] | `/api/group`     | Get list of groups         | Create a new group | X                    | X             | 1 |
+|         | `/api/group/:id` | Get detail of group        | X                  | Edit detail of group | Delete group  |
+| [User]  | `/api/signin`    | X                          | Sign in            | X                    | X             |
+|         | `/api/signup`    | X                          | Sign up            | X                    | X             |
+|         | `/api/user/:id`  | Get detail of user         | X                  | Edit detail of user  | X             |
+
+### Websocket API
+
+TODO:
