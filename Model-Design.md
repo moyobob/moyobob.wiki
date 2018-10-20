@@ -38,6 +38,7 @@ extends SmallIntegerField, and works like enum
 - name: string
 - description: string
 - type: [GroupType]
+- publicity: [GroupPublicity]
 - leader: ForeignKey of [User]
 - members: ForeignKey of [User] (ManyToMany)
 
