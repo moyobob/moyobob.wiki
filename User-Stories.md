@@ -21,6 +21,33 @@
 [Groups page]: UI-Specification#그룹
 [Create Group page]: UI-Specification#그룹-추가
 
+## Sign Up
+
+- As an unregistered person, I want to sign up, so that I can use the service.
+1. Given that I'm an unregistered person
+1. When I open the Lobby page
+1. Then the system shows Sign Up button
+1. When I click the Sign Up button
+1. Then the system leads me to Sign Up page
+1. When I fill in the user information such as id, name, and password
+1. Then the system creates a [User] with the submitted information
+1. And I am registered with the corresponding information
+
+## Sign In
+- As a registered [User], I want to sign in, so that I can use the service.
+1. Given that I'm a registered [User]
+1. And not signed in
+1. When I open the Lobby page
+1. Then the system shows Sign In button
+1. When I click the Sign In button
+1. Then the system leads me to Sign In page
+1. When I fill in the correct id and password
+1. Then the system approves the request to sign in
+1. And leads me to Lobby page
+1. And I am signed in
+
+- Error Case
+
 ## Creating Group
 
 - As a [User], I want to create a new [Group], so that I can invite people to my group.
@@ -32,7 +59,7 @@
 1. Then the system leads me to [Create Group page]
 1. When I fill in the group information such as group name, brief information, etc
 1. And I click the Create button
-1. Then the system create a new group with the submitted information
+1. Then the system creates a new group with the submitted information
 1. And the system leads me to [Groups page]
 1. Then I can see the created group on the group list
 
