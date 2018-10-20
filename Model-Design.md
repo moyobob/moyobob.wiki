@@ -22,6 +22,7 @@ Models stored in SQL Database
 - description: string
 - status: id of [PartyStatus]
 - type: [PartyType]
+- location: string
 - leader: ForeignKey of [User]
 
 ### PartyType
@@ -94,7 +95,6 @@ PartyStatus is stored in Cache, not DB
 
 - id: unique identifier
 - type: [PartyStatusType]
-- location: string
 - restaurant: id of [Restaurant] (Nullable)
 - members: list of [User]'s id
 - menus: map of [User]'s id and [Menu]'s id
