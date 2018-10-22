@@ -1,6 +1,6 @@
 # Moyobob
 
-Design and Planning Document  
+Design and Planning Document
 2018/10/22,
 Version 1.0
 
@@ -38,6 +38,18 @@ We decided to show information like party status, which needs to interact and be
 
 - Websocket with rxjs
 - Angular's Service-Component system
+
+## Design Detail
+
+## Frontend Design Detail
+
+![View Design](view-design.png)
+
+[View Design](View-Design.md)
+
+## Backend Design Detail
+
+[Model Design](Model-Design.md)
 
 ## Implementation Plan
 
@@ -143,7 +155,7 @@ We decided to show information like party status, which needs to interact and be
 
 ### Unit Testing
 
-We will test every components and modules as implementation progresses. We will use the following frameworks and expect the code coverage is over 70%. 
+We will test every components and modules as implementation progresses. We will use the following frameworks and expect the code coverage is over 70%.
 
 - Angular2: Jasmine & Karma
 - Django: Python unit test
