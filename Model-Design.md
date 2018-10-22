@@ -1,5 +1,30 @@
 # Model Design
 
+- [In DB](#in-db)
+  - [Party](#party)
+    - [PartyType](#partytype)
+  - [Group](#group)
+    - [GroupType](#grouptype)
+    - [GroupPublicity](#grouppublicity)
+  - [User](#user)
+    - [Account](#account)
+  - [Restaurant](#restaurant)
+  - [Menu](#menu)
+- [In Cache](#in-cache)
+  - [PartyState](#partystate)
+    - [PartyPhase](#partyphase)
+- [API](#api)
+  - [RESTful API](#restful-api)
+  - [Websocket API](#websocket-api)
+    - [Data](#data)
+      - [UserData](#userdata)
+      - [PartyPhaseData](#partyphasedata)
+    - [Event](#event)
+      - [PartyJoin](#partyjoin)
+      - [PartyLeave](#partyleave)
+      - [PartyPhaseTransition](#partyphasetransition)
+
+[In DB]: #in-db
 [Party]: #party
 [PartyType]: #partytype
 [Group]: #group
@@ -9,8 +34,19 @@
 [Account]: #account
 [Restaurant]: #restaurant
 [Menu]: #menu
-[PartyStatus]: #partystatus
-[PartyStatusType]: #partystatustype
+[In Cache]: #in-cache
+[PartyState]: #partystate
+[PartyPhase]: #partyphase
+[API]: #api
+[RESTful API]: #restful-api
+[Websocket API]: #websocket-api
+[Data]: #data
+[UserData]: #userdata
+[PartyPhaseData]: #partyphasedata
+[Event]: #event
+[PartyJoin]: #partyjoin
+[PartyLeave]: #partyleave
+[PartyPhaseTransition]: #partyphasetransition
 
 ## In DB
 
@@ -19,7 +55,7 @@ Models stored in SQL Database
 ### Party
 
 - name: string
-- status: id of [PartyStatus]
+- state: id of [PartyState]
 - type: [PartyType]
 - location: string
 - leader: ForeignKey of [User]
@@ -91,18 +127,18 @@ custom field
 
 Models stored in Redis Cache
 
-### PartyStatus
+### PartyState
 
-PartyStatus is stored in Cache, not DB
+PartyState is stored in Cache, not DB
 
 - _key_: id of [Party]
-- type: [PartyStatusType]
+- phase: [PartyStateType]
 - restaurant: id of [Restaurant] (Nullable)
 - members: list of [User]'s id
 - member_count: integer
 - menus: map of [User]'s id and [Menu]'s id
 
-#### PartyStatusType
+#### PartyPhase
 
 extends integer, and works like enum
 
@@ -129,4 +165,40 @@ extends integer, and works like enum
 
 ### Websocket API
 
-TODO:
+JSON formatted protocol
+
+#### Data
+
+##### UserData
+
+- id: integer
+- username: string
+
+##### PartyPhaseData
+
+- phase: integer
+  - `0`: Choosing Restaurant
+  - `1`: Choosing Menu
+  - `2`: Ordering
+  - `3`: Ordered
+  - `4`: Payment and Collection
+
+#### Event
+
+- event: string
+- data: [Data]
+
+##### PartyJoin
+
+- event: `"party-join"`
+- data : [UserData]
+
+##### PartyLeave
+
+- event: `"party-leave"`
+- data: [UserData]
+
+##### PartyPhaseTransition
+
+- event: `"party-phase-transition"`
+- data: [PartyPhaseData]
