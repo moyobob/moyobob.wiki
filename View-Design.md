@@ -204,7 +204,7 @@ End
 
 ### 메뉴 목록
 
-Choosing Menu
+Menu List
 
 각 유저가 메뉴를 고를 수 있는 화면
 
