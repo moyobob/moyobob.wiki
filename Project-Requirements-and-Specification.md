@@ -1,7 +1,9 @@
 # Moyobob
 
-Requirements and Specification Document  
-2018-10-23, version 2.0
+Requirements and Specification Document
+
+2018-10-23,
+version 2.0
 
 ## Revisions
 
