@@ -9,6 +9,9 @@ version 2.0
 
 - 1.0 2018-10-08 - initial document :tada:
 - 2.0 2018-10-23 - Sprint 2
+  - User Interface Requirements has been updated
+  - User Stories has been updated
+  - Chagned parts are marked as <span style="color:blue">blue</span>
 
 ## Project Abstract
 
@@ -46,6 +49,6 @@ Web service __Moyobob__ aims to offer services that ease the procedure of gather
 
 [User Stories](https://github.com/swsnu/swpp18-team5/wiki/User-Stories)
 
-## User Interface Requirements
+## <span style="color:blue">User Interface Requirements</span>
 
 ![View Design](view-design.png)
