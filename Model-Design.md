@@ -19,10 +19,17 @@
     - [Data](#data)
       - [UserData](#userdata)
       - [PartyPhaseData](#partyphasedata)
+      - [RestaurantData](#restaurantdata)
+      - [RestaurantVoteData](#restaurantvotedata)
+      - [MenuData](#menudata)
+      - [MenuAssignData](#menuassigndata)
     - [Event](#event)
-      - [PartyJoin](#partyjoin)
-      - [PartyLeave](#partyleave)
+      - [PartyJoined](#partyjoined)
+      - [PartyLeft](#partyleft)
       - [PartyPhaseTransition](#partyphasetransition)
+      - [RestaurantVoted](#restaurantvoted)
+      - [MenuProposed](#menuproposed)
+      - [MenuAssigned](#menuassigned)
 
 [In DB]: #in-db
 [Party]: #party
@@ -43,10 +50,18 @@
 [Data]: #data
 [UserData]: #userdata
 [PartyPhaseData]: #partyphasedata
+[RestaurantData]: #restaurantdata
+[RestaurantVoteData]: #restaurantvotedata
+[MenuData]: #menudata
+[MenuAssignData]: #menuassigndata
 [Event]: #event
-[PartyJoin]: #partyjoin
-[PartyLeave]: #partyleave
+[PartyJoined]: #partyjoined
+[PartyLeft]: #partyleft
 [PartyPhaseTransition]: #partyphasetransition
+[RestaurantVoted]: #restaurantvoted
+[MenuProposed]: #menuproposed
+[MenuAssigned]: #menuassigned
+
 
 ## In DB
 
@@ -59,6 +74,7 @@ Models stored in SQL Database
 - type: [PartyType]
 - location: string
 - leader: ForeignKey of [User]
+- since: datetime
 
 #### PartyType
 
@@ -115,7 +131,8 @@ custom field
 - name: string
 - category: [Category]
 - phone: string
-- service_time: ?
+- service_time_from: time
+- service_time_to: time
 - menus: ForeignKey of [Menu] (ManyToMany)
 
 ### Menu
@@ -183,22 +200,57 @@ JSON formatted protocol
   - `3`: Ordered
   - `4`: Payment and Collection
 
+##### RestaurantData
+
+- id: integer
+- name: string
+
+##### RestaurantVoteData
+
+- user: [UserData]
+- restaurant: [RestaurantData]
+
+##### MenuData
+
+- id: integer
+- name: string
+
+##### MenuAssignData
+
+- users: list of [UserData]
+- menu: [MenuData]
+
 #### Event
 
 - event: string
 - data: [Data]
 
-##### PartyJoin
+##### PartyJoined
 
-- event: `"party-join"`
+- event: `"party-joined"`
 - data : [UserData]
 
-##### PartyLeave
+##### PartyLeft
 
-- event: `"party-leave"`
+- event: `"party-left"`
 - data: [UserData]
 
 ##### PartyPhaseTransition
 
 - event: `"party-phase-transition"`
 - data: [PartyPhaseData]
+
+##### RestaurantVoted
+
+- event: `"restaurant-voted"`
+- data: [RestaurantVoteData]
+
+##### MenuProposed
+
+- event: `"menu-proposed"`
+- data: [MenuData]
+
+##### MenuAssigned
+
+- event: `"menu-assigned"`
+- data: [MenuAssignData]
