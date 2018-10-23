@@ -23,10 +23,11 @@
       - [RestaurantVoteData](#restaurantvotedata)
       - [MenuData](#menudata)
       - [MenuAssignData](#menuassigndata)
+      - [PartyData](#partydata)
     - [Event](#event)
       - [PartyJoined](#partyjoined)
       - [PartyLeft](#partyleft)
-      - [PartyPhaseTransition](#partyphasetransition)
+      - [PartyStateUpdated](#partystateupdated)
       - [RestaurantVoted](#restaurantvoted)
       - [MenuProposed](#menuproposed)
       - [MenuAssigned](#menuassigned)
@@ -54,10 +55,11 @@
 [RestaurantVoteData]: #restaurantvotedata
 [MenuData]: #menudata
 [MenuAssignData]: #menuassigndata
+[PartyData]: #partydata
 [Event]: #event
 [PartyJoined]: #partyjoined
 [PartyLeft]: #partyleft
-[PartyPhaseTransition]: #partyphasetransition
+[PartyStateUpdated]: #partystateupdated
 [RestaurantVoted]: #restaurantvoted
 [MenuProposed]: #menuproposed
 [MenuAssigned]: #menuassigned
@@ -149,7 +151,7 @@ Models stored in Redis Cache
 PartyState is stored in Cache, not DB
 
 - _key_: id of [Party]
-- phase: [PartyStateType]
+- phase: [PartyPhase]
 - restaurant: id of [Restaurant] (Nullable)
 - members: list of [User]'s id
 - member_count: integer
@@ -219,8 +221,18 @@ JSON formatted protocol
 
 ##### MenuAssignData
 
-- users: list of [UserData]
 - menu: [MenuData]
+- users: list of [UserData]
+
+##### PartyData
+
+- id: integer
+- name: string
+- phase: [PartyPhaseData]
+- restaurant: [RestaurantData]
+- members: list of [UserData]
+- member_count: integer
+- menus: [MenuAssignData]
 
 #### Event
 
@@ -237,10 +249,10 @@ JSON formatted protocol
 - event: `"party-left"`
 - data: [UserData]
 
-##### PartyPhaseTransition
+##### PartyStateUpdated
 
-- event: `"party-phase-transition"`
-- data: [PartyPhaseData]
+- event: `"party-state-updated"`
+- data: [PartyData]
 
 ##### RestaurantVoted
 
