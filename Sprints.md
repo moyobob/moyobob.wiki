@@ -33,5 +33,17 @@ Sprint Report is written by Yeonghyeon Kim.
 ## Progress
 
 - Major Difficulties
-  - Specifying design
-  - 
+
+  - **Specifying design** - Checking for any missing parts of the design and making an agreement when each member have different imagined designs.  
+  - **Devising Architecture** - Making decisions about what framework to use and whether to use a WebSocket or not. 
+
+- Contributions
+
+  - Testing plan: Hyemin Kim
+  - Backend schema, API: Kangwook Lee
+  - Fronted class planning: Yeonghyeon Kim, Hyunsuk Choo
+  - View diagram: Hyunsuk Choo
+
+  We altogether discussed what to write for Design & Planning and which part of the Requirements & Specification to modify.
+
+  Sprint Report is written by Hyemin Kim.
