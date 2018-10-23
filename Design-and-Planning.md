@@ -46,9 +46,6 @@ We decided to show information like party status, which needs to interact and be
 
 ![View Design](view-design.png)
 
-[View Design](View-Design.md)
-
-
 #### Common
 
 - Top Bar Component
