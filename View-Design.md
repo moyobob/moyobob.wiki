@@ -146,7 +146,7 @@ Party (`/party/:id`)
   - [수금]
   - [종료]
 
-#### 음식점 선정 
+#### 음식점 선정
 
 Selecting Restaurant Component
 
@@ -156,7 +156,7 @@ Selecting Restaurant Component
   - 음식점을 누르면 해당 음식점에 투표할 수 있다.
   - 확정 버튼: 팟장만 볼 수 있고, 누르면 음식점이 확정되고 `메뉴 선정` 상태로 이동
 
-#### 메뉴 선정 
+#### 메뉴 선정
 
 Selecting Menu Component
 
@@ -165,16 +165,16 @@ Selecting Menu Component
   - 메뉴: 고른 메뉴가 없다면 ? 아이콘
   - 확정 버튼: 각 유저들이 전부 확정 버튼을 누르면 `주문` 상태로 이동
 
-####  주문
+#### 주문
 
 Ordering Component
- 
+
 - 선택된 메뉴들의 합산
   - 각 메뉴 당 선택한 유저의 이름과 가격이 표시된다.
 - 음식점의 전화번호
 - 주문 완료 버튼: 팟장만 볼 수 있고, 누르면 `주문 완료` 상태로 이동
 
-#### 주문 완료 
+#### 주문 완료
 
 Ordered Component
 
@@ -186,7 +186,7 @@ Ordered Component
 #### 수금
 
 Payment Component
-    
+
 결제가 완료된 후 각 유저의 수금 정보가 표시된다.
 
 - 내가 내야하는 돈
@@ -199,7 +199,7 @@ Payment Component
 #### 종료
 
 End
-    
+
 - 팟이 종료되지만, 모든 수금이 resolve될 때 까지 팟의 정보는 보존된다.
 
 ### 메뉴 목록
@@ -278,7 +278,7 @@ Create Group (`/group/create`)
 
 Restaurant List Component
 
-음식점들의 목록을 표시한다. [좌측바]과 [음식점 선정]에서 접근가능하다. 
+음식점들의 목록을 표시한다. [좌측바]과 [음식점 선정]에서 접근가능하다.
 
 - [좌측바]에서 접근 시: (`/restaurant')
   - 모여밥에 등록된 음식점의 목록을 보고 추가, 수정할 수 있는 페이지
