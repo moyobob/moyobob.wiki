@@ -17,9 +17,11 @@ Version 1.0
 
 - Docker and docker-compose for deploying
   - Easy to deploy
-- [Bjoern](https://github.com/jonashaag/bjoern) for WSGI
+
+- [Guinicorn](https://github.com/benoitc/gunicorn) for WSGI
   - Zero configuration
   - Small and fast
+
 - [Caddy](https://caddyserver.com/) for Web Server
   - Easy configuration
   - Automatic HTTPS
