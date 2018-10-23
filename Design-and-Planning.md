@@ -42,90 +42,59 @@ We decided to show information like party status, which needs to interact and be
 
 ## Design Detail
 
-## Frontend Design Detail
+### Frontend Design Detail
 
 ![View Design](view-design.png)
 
 [View Design](View-Design.md)
 
 
-[Common]: #Common
-[Top Bar]: #Top-Bar-Component
-[Side Bar]: #Side-Bar-Component
-[Lobby]: #Lobby
-[Create Party]: #Create-Party
-[Party]: #Party
-[Selecting Restaurant]: #Selecting-Restaruant-Component
-[Selecting Menu]: #Selecting-Menu-Component
-[Ordering]: #Ordering-Component
-[Ordered]: #Ordered-Component
-[Payment]: #Payment-Component
-[End]: #End
-[User Info]: #User-Info
-[Restaurant List]: #Restaurant-List
-[Restaurant]: #Restaurant
-[Menu List]: #Menu-List
-[Payment List]: #Payment-List
-
-## Components
-
-### Common
-
-This will be shown in every page.
+#### Common
 
 - Top Bar Component
 - Side Bar Component
 
-#### Top Bar Component
+##### Top Bar Component
 
-Vertical Scrolling should hide this component in mobile landscape.
 - Logo : `<img>`
-- Side Bar Button : `<button>`; when pressed, shows the [Side Bar].
-- My Info Button : `<button>`; when pressed, moves to [User Info].
+- Side Bar Button : `<button>`
+- My Info Button : `<button>`
 
-#### Side Bar Component
+##### Side Bar Component
 
 Shown when pressing Side Bar Button in [Top Bar] Component.
 
-*삭제됨* Group List Button : `<button>`; when pressed, moves to [Group List].
+- Group List Button : `<button>`
+- Restaurant List Button : `<button>`
+- Payment List Button : `<button>`
 
-*삭제됨* Restaurant List Button : `<button>`; when pressed, moves to [Restaurant List].
-
-- Payment List Button : `<button>`; when pressed, moves to [Payment List].
-
-### Lobby (`/party`)
+#### Lobby (`/party`)
 
 The Main Page.
 
-*삭제됨* 공개 팟이나 내가 속한 그룹의 팟만 팟 목록에 표시된다. 
-
-- Party List : `<ul>`; Shows the party already joined at top. Clicking on a [Party] in the list moves to corresponding [Party].
+- Party List : `<ul>`
   - Party Info : `<div>`
     - Party Name : `<span>`
     - Group Name : `<span>`
     - Number of Participants : `<span>`
     - Current State : `<span>`
-    - etc ([Specification](Specification.md#팟))
-  - Make Party Button : `<button>`; when pressed, moves to [Create Party].
+- Make Party Button : `<button>`
 
-#### Create Party (`/party/create`)
+##### Create Party (`/party/create`)
 
 Can create [Party].
-
-*삭제됨* 팟을 생성하기 위해 필요한 정보들을 받는 input으로 이루어진다.
 
 - Party Name : `<input>`
 - Party Characteristic : `<select>`
   - Public : `<option>`
   - Protected : `<option>`
   - Private : `<option>`
-- Group Name : `<input>`; should hide when [Party] is public
+- Group Name : `<input>`
 - Place to Eat : `<input>`
-- Restaurant : `<input>`; Optional, [Party] starts with status [Selecting Menu] when provided
-- etc ([Specification](Specification.md#팟))
-- Submit Button : `<button>`; when pressed, creates a [Party], and moves to [the page of that Party](#Party).
+- Restaurant : `<input>`
+- Submit Button : `<button>`
 
-### Party (`/party/:id`)
+#### Party (`/party/:id`)
 
 Provides the main features such as choosing menus. Different infos are shown with respect to participation status and party status.
 
@@ -133,12 +102,10 @@ Provides the main features such as choosing menus. Different infos are shown wit
   - Party Name : `<h2>`
   - Group Name : `<h3>`
   - Number of Participants : `<span>`
-  - Restaurant Chosen: `<span>`; if not chosen, blank
+  - Restaurant Chosen: `<span>`
   - etc
-  - Lobby Button : `<button>`; pressing this button won't leave the party
+  - Lobby Button : `<button>`
   - Leave Button : `<button>`
-    - when pressed before the party is in `Select Menu` status, clear any information related to user;
-    - when pressed after the party is in `Ordered`, leave the party with the history of party and payment information, and the payment information can be shown in [Payment List] Page.
 - Not Participating
   - Clicking the Party in the Lobby changes the participation status to Participating
 - Participating: when participating, shows the corresponding component.
@@ -149,37 +116,35 @@ Provides the main features such as choosing menus. Different infos are shown wit
   - [Payment]
   - [End]
 
-#### Selecting Restaurant Component
+##### Selecting Restaurant Component
 
-- Search Restaurant : `<input>`; search with restaurant name and/or restaurant category.
-  - Search Button : `<button>`; when pressed, moves to [Restaurant List]
+- Search Restaurant : `<input>`
+  - Search Button : `<button>`
 - List of Selected Restaurant : `<ul>`; most voted top
   - Pressing the restaurant votes for that restaurant.
-  - Proceed Button : `<button>`; shown only to Party Leader, when pressed, restaurant selection is complete and moves to [Selecting Menu]
+  - Proceed Button : `<button>`
 
-#### Selecting Menu Component
+##### Selecting Menu Component
 
-- User List : `<table>`; Users and their menus are shown, and mine should be the top. Pressing my list moves to [Menu List].
+- User List : `<table>`
   - User Name : `<span>`
-  - Menu : `<div>`; if no menus are chosen, shows the ? icon
-  - Proceed Button : `<button>`; When every user presses the Proceed Button then the party status changes to [Ordering]
+  - Menu : `<div>`
+  - Proceed Button : `<button>`
 
-#### Ordering Component
- 
-*삭제됨* 선택된 메뉴들의 합산
+##### Ordering Component
 
 - Payment Info : `<ul>`
   - Users' name and price are shown for each menu (`<li>`)
 - Phone number for restaurant : `<span>`
-- Ordered Button : `<button>`; shown only to Party Leader, when pressed, moves to [Ordered]
+- Ordered Button : `<button>`
 
-#### Ordered Component
+##### Ordered Component
 
 - A message is shown to notify that the order is complete.
-- Expected Time : `<span>`; Party Leader can put this. If not put, not shown.
-- Payment Complete : `<button>`; shown only to Party Leader, when pressed, User List is shown, and selecting who paid for the meal moves to [Payment].
+- Expected Time : `<span>`
+- Payment Complete : `<button>`
 
-#### Payment Component
+##### Payment Component
     
 Shows the required amount of money to pay.
 
@@ -189,20 +154,14 @@ Shows the required amount of money to pay.
   - Account Number etc; retrieved from user info or can register when the case is the user registered only for this party.
 - menu one picked and the price : `<ul>`
 
-*삭제됨* 모든 유저가 나가기 버튼을 눌러 나가면 `종료` 상태로 이동
-*삭제됨* 모든 수금이 resolve될 때 까지 팟의 정보는 보존된다.
-
-### Menu List
+#### Menu List
 
 Every user can select his or her menu.
 
 - List of chosen menu : `<ul>`
-  - Pressing menu assigns oneself to the menu.
 - Add Menu Button : `<button>`
-  - when pressed, shows the list of all menus of the restaurant.
-  - Selecting one or more menus, selecting assignees (can be none) and pressing Add Button adds the menu with corresponding information.
 
-### User Info (`/user/:username`)
+#### User Info (`/user/:username`)
 
 Shows or modifies user information.
 
@@ -212,7 +171,48 @@ Shows or modifies user information.
 - Payment Info : `<span>`
 - Modify Button : `<button>`
 
-### Restaurant List Component
+#### Group List (`/group`)
+
+Shows the list of the group.
+
+- Find Group : `<button>`
+- Group List : `<ul>`
+  - Group Name : `<span>`
+- Create Group Button : `<button>`
+
+##### Group (`/group/:id`)
+
+Shows or modifies the information of the group.
+
+- Name : `<span>`
+- Description: `<span>`
+- Users : `<ul>`
+- Leader : `<span>`
+- Edit Group Button : `<button>`
+
+##### Edit Group (`/group/:id/edit`)
+
+Shows the view to edit group.
+
+- Group Name : `<input>`
+- Characteristic : `<select>`
+  - Public : `<option>`
+  - Protected : `<option>`
+  - Private : `<option>`
+- Confirm Button : `<button>`
+
+##### Create Group
+
+Shows the view to add group. (`/group/create`)
+
+- Group Name : `<input>`
+- Characteristic : `<select>`
+  - Public : `<option>`
+  - Protected : `<option>`
+  - Private : `<option>`
+- Create Button : `<button>`
+
+#### Restaurant List Component (`/restaurant`, `/party/:id`)
 
 List all restaurants or search for the specific restaurant.
 
@@ -222,12 +222,40 @@ List all restaurants or search for the specific restaurant.
   - Restaurant Name : `<span>`
   - Restaurant Category : `<span>`
 
-### Payment List (`/payment`)
+##### Edit Restaurant Component (`/restaurant/:id/edit`)
+
+Shows the view to edit restaurant.
+
+- Restaurant Name : `<input>`
+- Phone Number : `<input>`
+- Category : `<input>`
+- Menu Remove Button : `<button>`
+- Menu Add Button : `<button>`
+- Confirm Button : `<button>`
+
+##### Create Restaurant Component (`/restaurant/create`)
+
+Shows the view to create restaurant.
+
+- Restaurant Name : `<input>`
+- Phone Number : `<input>`
+- Category : `<input>`
+- Create Button : `<button>`
+
+#### Add Menu Component
+
+Shows the view to add menus.
+
+- Menu Name : `<input>`
+- Price : `<input>`
+- Confirm Button: `<button>`
+
+#### Payment List (`/payment`)
 
 Shows every payment one made, either should pay or should be paid.
 
-- Should Pay : `<ul>`; shows every payment with the information of the same receiver merged.
-- Should be Paid : `<ul>`; shows every payment with the information of the same sender merged.
+- Should Pay : `<ul>`
+- Should be Paid : `<ul>`
 
 ## Backend Design Detail
 
