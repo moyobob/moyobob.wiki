@@ -46,6 +46,22 @@ We decided to show information like party status, which needs to interact and be
 
 ![View Design](view-design.png)
 
+#### Sign In (`/sign_in`)
+
+- Email : `<input>`
+- Password : `<input>`
+- Sign In Button : `<button>`
+- Sign Up Button : `<button>`
+
+#### Sign Up (`/sign_up`)
+
+- Email : `<input>`
+- Password : `<input>`
+- User Name : `<input>`
+- Phone : `<input>`
+- Account : `<input>`
+- Sign Up Button : `<button>`
+
 #### Common
 
 - Top Bar Component
