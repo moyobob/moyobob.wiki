@@ -1,15 +1,15 @@
 # Model Design
 
 - [In DB](#in-db)
+  - [User](#user)
   - [Party](#party)
     - [PartyType](#partytype)
   - [Group](#group)
     - [GroupType](#grouptype)
     - [GroupPublicity](#grouppublicity)
-  - [User](#user)
-    - [Account](#account)
   - [Restaurant](#restaurant)
   - [Menu](#menu)
+  - [PaymentInformation](#paymentinformation)
 - [In Cache](#in-cache)
   - [PartyState](#partystate)
     - [PartyPhase](#partyphase)
@@ -33,15 +33,15 @@
       - [MenuAssigned](#menuassigned)
 
 [In DB]: #in-db
+[User]: #user
 [Party]: #party
 [PartyType]: #partytype
 [Group]: #group
 [GroupType]: #grouptype
 [GroupPublicity]: #grouppublicity
-[User]: #user
-[Account]: #account
 [Restaurant]: #restaurant
 [Menu]: #menu
+[PaymentInformation]: #paymentinformation
 [In Cache]: #in-cache
 [PartyState]: #partystate
 [PartyPhase]: #partyphase
@@ -69,18 +69,29 @@
 
 Models stored in SQL Database
 
+### User
+
+User object is provided by Django for authentication.
+
+[Reference](https://docs.djangoproject.com/en/2.1/ref/contrib/auth/#django.contrib.auth.models.User)
+
+- username
+- password
+- email
+- first_name: use first name as nickname, leaving last name blank
+
 ### Party
 
 - name: string
 - state: id of [PartyState]
-- type: [PartyType]
+- type: SmallIntegerField with choces of [PartyType]
 - location: string
 - leader: ForeignKey of [User]
 - since: datetime
 
 #### PartyType
 
-extends SmallIntegerField, and works like enum
+extends Enum
 
 - values
   - `0`: Public Party
@@ -91,14 +102,14 @@ extends SmallIntegerField, and works like enum
 
 - name: string
 - description: string
-- type: [GroupType]
-- publicity: [GroupPublicity]
+- type: SmallIntegerField with choices of [GroupType]
+- publicity: SmallIntegerField with choices of [GroupPublicity]
 - leader: ForeignKey of [User]
-- members: ForeignKey of [User] (ManyToMany)
+- members: ManyToManyField of [User]
 
 #### GroupType
 
-extends SmallIntegerField, and works like enum
+extends Enum
 
 - values
   - `0`: Public
@@ -106,27 +117,11 @@ extends SmallIntegerField, and works like enum
 
 #### GroupPublicity
 
-extends SmallIntegerField, and works like enum
+extends Enum
 
 - values
   - `0`: Free
   - `1`: Admission Needed
-
-### User
-
-- id: string
-- username: string
-- email: string
-- phone: string (Nullable)
-- accounts: [Account]
-
-#### Account
-
-custom field
-
-- name: string
-- bank: string
-- account: string
 
 ### Restaurant
 
@@ -135,12 +130,19 @@ custom field
 - phone: string
 - service_time_from: time
 - service_time_to: time
-- menus: ForeignKey of [Menu] (ManyToMany)
+- menus: ManyToManyField of [Menu]
 
 ### Menu
 
 - name: string
 - price: integer
+
+### PaymentInformation
+
+- user: OneToOneField of [User]
+- phone_number: string (Nullable)
+- bank: string (Nullable)
+- account: string (Nullable)
 
 ## In Cache
 
