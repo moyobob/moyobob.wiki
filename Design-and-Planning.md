@@ -160,7 +160,7 @@ Provides the main features such as choosing menus. Different infos are shown wit
 - Payment Complete : `<button>`
 
 ##### Payment Component
-    
+
 Shows the required amount of money to pay.
 
 - how much one should pay : `<h2>`
