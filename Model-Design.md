@@ -84,7 +84,6 @@ Use email and password for authentication and username as nickname.
 ### Party
 
 - name: string
-- state: id of [PartyState]
 - type: SmallIntegerField with choces of [PartyType]
 - location: string
 - leader: ForeignKey of [User]
@@ -152,11 +151,10 @@ Models stored in Redis Cache
 
 PartyState is stored in Cache, not DB
 
-- _key_: id of [Party]
+- _key_: cache key, `party:{party_id}`
 - phase: [PartyPhase]
 - restaurant: id of [Restaurant] (Nullable)
 - members: list of [User]'s id
-- member_count: integer
 - menus: map of [User]'s id and [Menu]'s id
 
 #### PartyPhase
