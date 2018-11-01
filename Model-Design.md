@@ -75,10 +75,11 @@ User object is provided by Django for authentication.
 
 [Reference](https://docs.djangoproject.com/en/2.1/ref/contrib/auth/#django.contrib.auth.models.User)
 
-- username
-- password
+Use email and password for authentication and username as nickname.
+
 - email
-- first_name: use first name as nickname, leaving last name blank
+- password
+- username
 
 ### Party
 
@@ -94,9 +95,8 @@ User object is provided by Django for authentication.
 extends Enum
 
 - values
-  - `0`: Public Party
-  - `1`: Group-Opened Party
-  - `2`: Closed Party
+  - `0`: InGroup
+  - `1`: Private
 
 ### Group
 
@@ -121,7 +121,7 @@ extends Enum
 
 - values
   - `0`: Free
-  - `1`: Admission Needed
+  - `1`: AdmissionRequired
 
 ### Restaurant
 
@@ -164,31 +164,33 @@ PartyState is stored in Cache, not DB
 extends integer, and works like enum
 
 - values
-  - `0`: Choosing Restaurant
-  - `1`: Choosing Menu
+  - `0`: ChoosingRestaurant
+  - `1`: ChoosingMenu
   - `2`: Ordering
   - `3`: Ordered
-  - `4`: Payment and Collection
+  - `4`: PaymentAndCollection
 
 ## API
 
 ### RESTful API
 
-| Model        | API                   | GET                        | POST                    | PUT                  | DELETE            |
-| ------------ | --------------------- | -------------------------- | ----------------------- | -------------------- | ----------------- |
-| [Party]      | `/api/party`          | Get list of parties        | Create a new party      | X                    | X                 |
-|              | `/api/party/:id`      | Get Websocket URL of party | X                       | X                    | End the party     |
-| [Group]      | `/api/group`          | Get list of groups         | Create a new group      | X                    | X                 |
-|              | `/api/group/:id`      | Get detail of group        | X                       | Edit detail of group | Delete group      |
-| [User]       | `/api/signin`         | X                          | Sign in                 | X                    | X                 |
-|              | `/api/signup`         | X                          | Sign up                 | X                    | X                 |
-|              | `/api/user/:id`       | Get detail of user         | X                       | Edit detail of user  | X                 |
-| [Restaurant] | `/api/restaurant`     | Get list of restaurant     | Create a new restaurant | X                    | X                 |
-|              | `/api/restaurant/:id` | Get detail of restaurant   | X                       | Edit restaurant      | Delete restaurant |
+| Model        | API                    | GET                        | POST                    | PUT                  | DELETE            |
+| ------------ | ---------------------- | -------------------------- | ----------------------- | -------------------- | ----------------- |
+| [Party]      | `/api/party/`          | Get list of parties        | Create a new party      | X                    | X                 |
+|              | `/api/party/:id/`      | Get Websocket URL of party | X                       | X                    | End the party     |
+| [Group]      | `/api/group/`          | Get list of groups         | Create a new group      | X                    | X                 |
+|              | `/api/group/:id/`      | Get detail of group        | X                       | Edit detail of group | Delete group      |
+| [User]       | `/api/signin/`         | X                          | Sign in                 | X                    | X                 |
+|              | `/api/signup/`         | X                          | Sign up                 | X                    | X                 |
+|              | `/api/user/:id/`       | Get detail of user         | X                       | Edit detail of user  | X                 |
+| [Restaurant] | `/api/restaurant/`     | Get list of restaurant     | Create a new restaurant | X                    | X                 |
+|              | `/api/restaurant/:id/` | Get detail of restaurant   | X                       | Edit restaurant      | Delete restaurant |
 
 ### Websocket API
 
 JSON formatted protocol
+
+URL: `/ws/party/:id/`
 
 #### Data
 
