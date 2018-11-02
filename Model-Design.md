@@ -151,7 +151,9 @@ Models stored in Redis Cache
 
 PartyState is stored in Cache, not DB
 
-- _key_: cache key, `party:{party_id}`
+cache key: `party:{id}`
+
+- id: integer, same as [Party]'s id
 - phase: [PartyPhase]
 - restaurant: id of [Restaurant] (Nullable)
 - members: list of [User]'s id
@@ -172,17 +174,17 @@ extends integer, and works like enum
 
 ### RESTful API
 
-| Model        | API                    | GET                        | POST                    | PUT                  | DELETE            |
-| ------------ | ---------------------- | -------------------------- | ----------------------- | -------------------- | ----------------- |
-| [Party]      | `/api/party/`          | Get list of parties        | Create a new party      | X                    | X                 |
-|              | `/api/party/:id/`      | Get Websocket URL of party | X                       | X                    | End the party     |
-| [Group]      | `/api/group/`          | Get list of groups         | Create a new group      | X                    | X                 |
-|              | `/api/group/:id/`      | Get detail of group        | X                       | Edit detail of group | Delete group      |
-| [User]       | `/api/signin/`         | X                          | Sign in                 | X                    | X                 |
-|              | `/api/signup/`         | X                          | Sign up                 | X                    | X                 |
-|              | `/api/user/:id/`       | Get detail of user         | X                       | Edit detail of user  | X                 |
-| [Restaurant] | `/api/restaurant/`     | Get list of restaurant     | Create a new restaurant | X                    | X                 |
-|              | `/api/restaurant/:id/` | Get detail of restaurant   | X                       | Edit restaurant      | Delete restaurant |
+| Model        | API                    | GET                      | POST                    | PUT                  | DELETE            |
+| ------------ | ---------------------- | ------------------------ | ----------------------- | -------------------- | ----------------- |
+| [Party]      | `/api/party/`          | Get list of parties      | Create a new party      | X                    | X                 |
+|              | `/api/party/:id/`      | Get detail of party      | X                       | X                    | End the party     |
+| [Group]      | `/api/group/`          | Get list of groups       | Create a new group      | X                    | X                 |
+|              | `/api/group/:id/`      | Get detail of group      | X                       | Edit detail of group | Delete group      |
+| [User]       | `/api/signin/`         | X                        | Sign in                 | X                    | X                 |
+|              | `/api/signup/`         | X                        | Sign up                 | X                    | X                 |
+|              | `/api/user/:id/`       | Get detail of user       | X                       | Edit detail of user  | X                 |
+| [Restaurant] | `/api/restaurant/`     | Get list of restaurant   | Create a new restaurant | X                    | X                 |
+|              | `/api/restaurant/:id/` | Get detail of restaurant | X                       | Edit restaurant      | Delete restaurant |
 
 ### Websocket API
 
