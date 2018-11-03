@@ -16,21 +16,14 @@
 - [API](#api)
   - [RESTful API](#restful-api)
   - [Websocket API](#websocket-api)
-    - [Data](#data)
-      - [UserData](#userdata)
-      - [PartyPhaseData](#partyphasedata)
-      - [RestaurantData](#restaurantdata)
-      - [RestaurantVoteData](#restaurantvotedata)
-      - [MenuData](#menudata)
-      - [MenuAssignData](#menuassigndata)
-      - [PartyData](#partydata)
-    - [Event](#event)
-      - [PartyJoined](#partyjoined)
-      - [PartyLeft](#partyleft)
-      - [PartyStateUpdated](#partystateupdated)
-      - [RestaurantVoted](#restaurantvoted)
-      - [MenuProposed](#menuproposed)
-      - [MenuAssigned](#menuassigned)
+    - [Error](#error)
+    - [PartyJoin](#partyjoin)
+    - [PartyLeave](#partyleave)
+    - [PartyStateUpdate](#partystateupdate)
+    - [RestaurantVoted](#restaurantvoted)
+    - [MenuAdd](#menuadd)
+    - [MenuDelete](#menudelete)
+    - [MenuAssign](#menuassign)
 
 [In DB]: #in-db
 [User]: #user
@@ -48,21 +41,14 @@
 [API]: #api
 [RESTful API]: #restful-api
 [Websocket API]: #websocket-api
-[Data]: #data
-[UserData]: #userdata
-[PartyPhaseData]: #partyphasedata
-[RestaurantData]: #restaurantdata
-[RestaurantVoteData]: #restaurantvotedata
-[MenuData]: #menudata
-[MenuAssignData]: #menuassigndata
-[PartyData]: #partydata
-[Event]: #event
-[PartyJoined]: #partyjoined
-[PartyLeft]: #partyleft
-[PartyStateUpdated]: #partystateupdated
+[Error]: #error
+[PartyJoin]: #partyjoin
+[PartyLeave]: #partyleave
+[PartyStateUpdate]: #partystateupdate
 [RestaurantVoted]: #restaurantvoted
-[MenuProposed]: #menuproposed
-[MenuAssigned]: #menuassigned
+[MenuAdd]: #menuadd
+[MenuDelete]: #menudelete
+[MenuAssign]: #menuassign
 
 
 ## In DB
@@ -190,85 +176,43 @@ extends integer, and works like enum
 
 JSON formatted protocol
 
-URL: `/ws/party/:id/`
+URL: `/ws/party/`
 
-#### Data
+#### Error
 
-##### UserData
+- error: string
 
-- id: integer
-- username: string
+#### PartyJoin
 
-##### PartyPhaseData
+- action: `"party.join"`
+- party_id: integer
 
-- phase: integer
-  - `0`: Choosing Restaurant
-  - `1`: Choosing Menu
-  - `2`: Ordering
-  - `3`: Ordered
-  - `4`: Payment and Collection
+#### PartyLeave
 
-##### RestaurantData
+- action: `"party.leave"`
+- party_id: integer
 
-- id: integer
-- name: string
+#### PartyStateUpdate
 
-##### RestaurantVoteData
+- action: `"party.update"`
+- state: [PartyState]
 
-- user: [UserData]
-- restaurant: [RestaurantData]
+#### RestaurantVoted
 
-##### MenuData
+- action: `"restaurant.vote"`
+- restaurant_id: integer
 
-- id: integer
-- name: string
+#### MenuAdd
 
-##### MenuAssignData
+- action: `"menu.add"`
+- menu_id: integer
 
-- menu: [MenuData]
-- users: list of [UserData]
+#### MenuDelete
 
-##### PartyData
+- action: `"menu.delete"`
+- menu_id: integer
 
-- id: integer
-- name: string
-- phase: [PartyPhaseData]
-- restaurant: [RestaurantData]
-- members: list of [UserData]
-- member_count: integer
-- menus: [MenuAssignData]
+#### MenuAssign
 
-#### Event
-
-- event: string
-- data: [Data]
-
-##### PartyJoined
-
-- event: `"party-joined"`
-- data : [UserData]
-
-##### PartyLeft
-
-- event: `"party-left"`
-- data: [UserData]
-
-##### PartyStateUpdated
-
-- event: `"party-state-updated"`
-- data: [PartyData]
-
-##### RestaurantVoted
-
-- event: `"restaurant-voted"`
-- data: [RestaurantVoteData]
-
-##### MenuProposed
-
-- event: `"menu-proposed"`
-- data: [MenuData]
-
-##### MenuAssigned
-
-- event: `"menu-assigned"`
-- data: [MenuAssignData]
+- action: `"menu.assign"`
+- menu: [MenuAssignData]
