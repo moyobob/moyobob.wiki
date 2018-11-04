@@ -180,11 +180,12 @@ Command is an action from frontend to backend
 
 Event is an reply from backend to frontend and a communication in-between backend
 
+- Success
+  - `type`: `"success"`
+  - `event`: string
 - Error
   - `type`: `"error"`
   - `error`: string
-- Connected
-  - `type`: `"connected"`
 - PartyJoin
   - `type`: `"party.join"`
   - `user_id`: integer
