@@ -110,7 +110,7 @@ Side Bar Component
 
 ### 로비
 
-Lobby (`/party`)
+Lobby Component (`/party`)
 
 메인 페이지
 
@@ -123,9 +123,15 @@ Lobby (`/party`)
     - 등 ([스펙](Specification.md#팟) 참조)
   - 팟 만들기: 누르면 [팟 추가]로 이동
 
+#### 로비 리스트
+
+LobbyListItem Component
+
+로비에 나열되는 각 파티들의 컴포넌트
+
 #### 팟 추가
 
-Create Party (`/party/create`)
+PartyCreate Component (`/party/create`)
 
 로비의 하위 화면
 
@@ -147,7 +153,7 @@ Create Party (`/party/create`)
 
 ### 팟
 
-Party (`/party/:id`)
+PartyComponent (`/party/:id`)
 
 팟에 참가하여 음식을 시켜먹는 메인 feature가 되는 페이지
 
