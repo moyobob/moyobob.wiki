@@ -14,6 +14,8 @@ Basically, follow [Typescript Book](https://github.com/basarat/typescript-book/b
   - properties: camelCase
   - enum values: PascalCase
   - Use whole word for all names, no abbreviation!
+  - Something: something;
+  - Something[]: somethings;
 - one-line curly bracket (a.k.a. K&R style)
 - use `===` instead of `==` unless checking a object is `null` or `undefined`
 - use `undefined` instead of `null`
