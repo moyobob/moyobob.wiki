@@ -16,14 +16,13 @@
 - [API](#api)
   - [RESTful API](#restful-api)
   - [Websocket API](#websocket-api)
+    - [Command](#command)
+      - [PartyJoin](#partyjoin)
+      - [PartyLeave](#partyleave)
+    - [Event](#event)
     - [Error](#error)
-    - [PartyJoin](#partyjoin)
-    - [PartyLeave](#partyleave)
-    - [PartyStateUpdate](#partystateupdate)
-    - [RestaurantVoted](#restaurantvoted)
-    - [MenuAdd](#menuadd)
-    - [MenuDelete](#menudelete)
-    - [MenuAssign](#menuassign)
+    - [PartyJoin](#partyjoin-1)
+    - [PartyLeave](#partyleave-1)
 
 [In DB]: #in-db
 [User]: #user
@@ -178,41 +177,35 @@ JSON formatted protocol
 
 URL: `/ws/party/`
 
+#### Command
+
+Command is an action from frontend to backend
+
+##### PartyJoin
+
+- command: `"party.join"`
+- party_id: integer
+
+##### PartyLeave
+
+- command: `"party.leave"`
+- party_id: integer
+
+#### Event
+
+Event is an reply from backend to frontend and a communication in-between backend
+
 #### Error
 
+- type: `"error"`
 - error: string
 
 #### PartyJoin
 
-- action: `"party.join"`
-- party_id: integer
+- type: `"party.join"`
+- user_id: integer
 
 #### PartyLeave
 
-- action: `"party.leave"`
-- party_id: integer
-
-#### PartyStateUpdate
-
-- action: `"party.update"`
-- state: [PartyState]
-
-#### RestaurantVoted
-
-- action: `"restaurant.vote"`
-- restaurant_id: integer
-
-#### MenuAdd
-
-- action: `"menu.add"`
-- menu_id: integer
-
-#### MenuDelete
-
-- action: `"menu.delete"`
-- menu_id: integer
-
-#### MenuAssign
-
-- action: `"menu.assign"`
-- menu: [MenuAssignData]
+- type: `"party.leave"`
+- user_id: integer
