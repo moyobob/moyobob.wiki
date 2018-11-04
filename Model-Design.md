@@ -20,9 +20,9 @@
       - [PartyJoin](#partyjoin)
       - [PartyLeave](#partyleave)
     - [Event](#event)
-    - [Error](#error)
-    - [PartyJoin](#partyjoin-1)
-    - [PartyLeave](#partyleave-1)
+      - [Error](#error)
+      - [PartyJoin](#partyjoin-1)
+      - [PartyLeave](#partyleave-1)
 
 [In DB]: #in-db
 [User]: #user
@@ -195,17 +195,17 @@ Command is an action from frontend to backend
 
 Event is an reply from backend to frontend and a communication in-between backend
 
-#### Error
+##### Error
 
 - type: `"error"`
 - error: string
 
-#### PartyJoin
+##### PartyJoin
 
 - type: `"party.join"`
 - user_id: integer
 
-#### PartyLeave
+##### PartyLeave
 
 - type: `"party.leave"`
 - user_id: integer
