@@ -130,7 +130,7 @@ cache key: `party:{id}`
 - phase: [PartyPhase]
 - restaurant: id of [Restaurant] (Nullable)
 - members: list of [User]'s id
-- menus: map of [User]'s id and [Menu]'s id
+- menus: list of tuple of [User]'s id and [Menu]'s id
 
 #### PartyPhase
 
@@ -147,23 +147,24 @@ extends integer, and works like enum
 
 ### RESTful API
 
-| Model        | API                    | GET                      | POST                    | PUT                  | DELETE            |
-| ------------ | ---------------------- | ------------------------ | ----------------------- | -------------------- | ----------------- |
-| [Party]      | `/api/party/`          | Get list of parties      | Create a new party      | X                    | X                 |
-|              | `/api/party/:id/`      | Get detail of party      | X                       | X                    | End the party     |
-| [Group]      | `/api/group/`          | Get list of groups       | Create a new group      | X                    | X                 |
-|              | `/api/group/:id/`      | Get detail of group      | X                       | Edit detail of group | Delete group      |
-| [User]       | `/api/signin/`         | X                        | Sign in                 | X                    | X                 |
-|              | `/api/signup/`         | X                        | Sign up                 | X                    | X                 |
-|              | `/api/user/:id/`       | Get detail of user       | X                       | Edit detail of user  | X                 |
-| [Restaurant] | `/api/restaurant/`     | Get list of restaurant   | Create a new restaurant | X                    | X                 |
-|              | `/api/restaurant/:id/` | Get detail of restaurant | X                       | Edit restaurant      | Delete restaurant |
+| Model        | API                    | GET                        | POST                    | PUT                  | DELETE            |
+| ------------ | ---------------------- | -------------------------- | ----------------------- | -------------------- | ----------------- |
+| [Party]      | `/api/party/`          | Get list of parties        | Create a new party      | X                    | X                 |
+|              | `/api/party/:id/`      | Get detail of party        | X                       | X                    | End the party     |
+| [Group]      | `/api/group/`          | Get list of groups         | Create a new group      | X                    | X                 |
+|              | `/api/group/:id/`      | Get detail of group        | X                       | Edit detail of group | Delete group      |
+| [User]       | `/api/signin/`         | X                          | Sign in                 | X                    | X                 |
+|              | `/api/signup/`         | X                          | Sign up                 | X                    | X                 |
+|              | `/api/user/`           | Get detail of current user | X                       | Edit current user    | X                 |
+|              | `/api/user/:id/`       | Get detail of user         | X                       | X                    | X                 |
+| [Restaurant] | `/api/restaurant/`     | Get list of restaurant     | Create a new restaurant | X                    | X                 |
+|              | `/api/restaurant/:id/` | Get detail of restaurant   | X                       | Edit restaurant      | Delete restaurant |
 
 ### Websocket API
 
 JSON formatted protocol
 
-URL: `/ws/party/`
+Endpoint: `/ws/party/`
 
 #### Command
 
