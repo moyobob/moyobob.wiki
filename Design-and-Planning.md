@@ -2,12 +2,16 @@
 
 Design and Planning Document
 
-2018/10/22,
-Version 1.0
+2018-11-05,
+version 2.0
 
-## Revision
+## Revisions
 
 - 1.0 2018-10-22 - initial document :tada:
+- 2.0 2018-11-05 - Sprint 3
+  - Model Design has been updated
+  - View Design has been updated
+  - Chagned parts are marked as <span style="color:blue">blue</span>
 
 ## System Architecture
 
@@ -44,7 +48,7 @@ We decided to show information like party status, which needs to interact and be
 
 ## Design Detail
 
-### Frontend Design Detail
+### <span style="color:blue">Frontend Design Detail</span>
 
 ![View Design](view-design.png)
 
@@ -83,19 +87,23 @@ Shown when pressing Side Bar Button in [Top Bar] Component.
 - Restaurant List Button : `<button>`
 - Payment List Button : `<button>`
 
-#### Lobby (`/party`)
+#### <span style="color:blue">Lobby Component</span> (`/party`)
 
 The Main Page.
 
 - Party List : `<ul>`
-  - Party Info : `<div>`
-    - Party Name : `<span>`
-    - Group Name : `<span>`
-    - Number of Participants : `<span>`
-    - Current State : `<span>`
+  - LobbyListItemComponent
 - Make Party Button : `<button>`
 
-##### Create Party (`/party/create`)
+##### <span style="color:blue">LobbyListItemComponent</span>
+
+- Party Info : `<div>`
+  - Party Name : `<span>`
+  - Group Name : `<span>`
+  - Number of Participants : `<span>`
+  - Current State : `<span>`
+
+##### <span style="color:blue">PartyCreate Component</span> (`/party/create`)
 
 Can create [Party].
 
@@ -109,7 +117,7 @@ Can create [Party].
 - Restaurant : `<input>`
 - Submit Button : `<button>`
 
-#### Party (`/party/:id`)
+#### <span style="color:blue">PartyComponent</span> (`/party/:id`)
 
 Provides the main features such as choosing menus. Different infos are shown with respect to participation status and party status.
 
@@ -272,7 +280,7 @@ Shows every payment one made, either should pay or should be paid.
 - Should Pay : `<ul>`
 - Should be Paid : `<ul>`
 
-## Backend Design Detail
+## <span style="color:blue">Backend Design Detail</span>
 
 [Model Design](Model-Design.md)
 

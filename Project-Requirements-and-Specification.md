@@ -2,16 +2,15 @@
 
 Requirements and Specification Document
 
-2018-10-23,
-version 2.0
+2018-11-05,
+version 3.0
 
 ## Revisions
 
 - 1.0 2018-10-08 - initial document :tada:
 - 2.0 2018-10-23 - Sprint 2
-  - User Interface Requirements has been updated
-  - User Stories has been updated
-  - Chagned parts are marked as <span style="color:blue">blue</span>
+- 3.0 2018-11-05 - Sprint 3
+  - Nothing has been changed
 
 ## Project Abstract
 
@@ -49,6 +48,6 @@ Web service __Moyobob__ aims to offer services that ease the procedure of gather
 
 [User Stories](https://github.com/swsnu/swpp18-team5/wiki/User-Stories)
 
-## <span style="color:blue">User Interface Requirements</span>
+## User Interface Requirements
 
 ![View Design](view-design.png)
