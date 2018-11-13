@@ -151,6 +151,7 @@ extends integer, and works like enum
   - `200`: Ok
   - `400`: Bad request
   - `403`: Forbidden or Not authorized
+  - `404`: Not found
   - `405`: Method not allowed
 - `/api/signin/`
   - `POST`: Sign in
