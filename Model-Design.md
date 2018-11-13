@@ -147,18 +147,75 @@ extends integer, and works like enum
 
 ### RESTful API
 
-| Model        | API                    | GET                        | POST                    | PUT                  | DELETE            |
-| ------------ | ---------------------- | -------------------------- | ----------------------- | -------------------- | ----------------- |
-| [Party]      | `/api/party/`          | Get list of parties        | Create a new party      | X                    | X                 |
-|              | `/api/party/:id/`      | Get detail of party        | X                       | X                    | End the party     |
-| [Group]      | `/api/group/`          | Get list of groups         | Create a new group      | X                    | X                 |
-|              | `/api/group/:id/`      | Get detail of group        | X                       | Edit detail of group | Delete group      |
-| [User]       | `/api/signin/`         | X                          | Sign in                 | X                    | X                 |
-|              | `/api/signup/`         | X                          | Sign up                 | X                    | X                 |
-|              | `/api/user/`           | Get detail of current user | X                       | Edit current user    | X                 |
-|              | `/api/user/:id/`       | Get detail of user         | X                       | X                    | X                 |
-| [Restaurant] | `/api/restaurant/`     | Get list of restaurant     | Create a new restaurant | X                    | X                 |
-|              | `/api/restaurant/:id/` | Get detail of restaurant   | X                       | Edit restaurant      | Delete restaurant |
+- Status Code
+  - `200`: Ok
+  - `400`: Bad request
+  - `403`: Forbidden or Not authorized
+  - `405`: Method not allowed
+- `/api/signin/`
+  - `POST`: Sign in
+    - Request: email and password of [User]
+    - Response: [User]
+- `/api/signup/`
+  - `POST`: Sign up
+    - Request: username, email, and password of [User]
+    - Response: Empty
+- `/api/user/`
+  - `GET`: Get detail of current user
+    - Request: Empty
+    - Response: [User]
+- `/api/user/<int:id>/`
+  - `GET`: Get detail of user
+    - Request: Empty
+    - Response: [User]
+- `/api/party/`
+  - `GET`: Get list of parties
+    - Request: Empty
+    - Response: list of [Party]
+  - `POST`: Create a new party
+    - Request: name, type, and location of [Party]
+    - Response: [Party]
+- `/api/party/<int:id>/`
+  - `GET`: Get detail of party
+    - Request: Empty
+    - Response: [Party]
+  - `DELETE`: End the party
+    - Request: Empty
+    - Response: Empty
+- `/api/group/`
+  - `GET`: Get list of groups
+    - Request: Empty
+    - Response: list of [Group]
+  - `POST`: Create a new group
+    - Request: Empty
+    - Response: [Group]
+- `/api/group/<int:id>/`
+  - `GET`: Get detail of group
+    - Request: Empty
+    - Response: [Group]
+  - `PUT`: Edit detail of group
+    - Request: [Group]
+    - Response: [Group]
+  - `DELETE`: Delete group
+    - Request: Empty
+    - Response: Empty
+- `/api/restaurant/`
+  - `GET`: Get list of restaurant
+    - Request: Empty
+    - Response: list of [Restaurant]
+  - `POST`: Create a new restaurant
+    - Request: [Restaurant]
+    - Response: [Restaurant]
+- `/api/restaurant/<int:id>/`
+  - `GET`: Get detail of restaurant
+    - Request: Empty
+    - Response: [Restaurant]
+  - `PUT`: Edit restaurant
+    - Request: [Restaurant]
+    - Response: [Restaurant]
+  - `DELETE`: Delete restaurant
+    - Request: Empty
+    - Response: Empty
 
 ### Websocket API
 
@@ -176,6 +233,14 @@ Command is an action from frontend to backend
 - PartyLeave
   - `command`: `"party.leave"`
   - `party_id`: integer
+- MenuAssign
+  - `command`: `"menu.assign"`
+  - `user_id`: integer
+  - `menu_id`: integer
+- MenuUnassign
+  - `command`: `"menu.unassign"`
+  - `user_id`: integer
+  - `menu_id`: integer
 
 #### Event
 
