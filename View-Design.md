@@ -61,7 +61,7 @@
 
 ### 로그인
 
-Sign In (`/sign_in`)
+Sign In (`/sign-in`)
 
 유저가 접속 시 자동으로 연결되는 페이지
 
@@ -72,7 +72,7 @@ Sign In (`/sign_in`)
 
 ### 회원가입
 
-Sign Up (`/sign_up`)
+Sign Up (`/sign-up`)
 
 새로운 유저가 가입하는 페이지
 
