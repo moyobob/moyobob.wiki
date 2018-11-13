@@ -181,9 +181,6 @@ Command is an action from frontend to backend
 
 Event is an reply from backend to frontend and a communication in-between backend
 
-- Success
-  - `type`: `"success"`
-  - `event`: string
 - Error
   - `type`: `"error"`
   - `error`: string
@@ -193,3 +190,14 @@ Event is an reply from backend to frontend and a communication in-between backen
 - PartyLeave
   - `type`: `"party.leave"`
   - `user_id`: integer
+- MenuAssign
+  - `type`: `"menu.assign"`
+  - `user_id`: integer
+  - `menu_id`: integer
+- MenuUnassign
+  - `type`: `"menu.unassign"`
+  - `user_id`: integer
+  - `menu_id`: integer
+- StateUpdate
+  - `type`: `"state.update"`
+  - `state`: [PartyState]
