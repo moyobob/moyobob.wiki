@@ -165,7 +165,7 @@ extends integer, and works like enum
   - `GET`: Get detail of current user
     - Request: Empty
     - Response: [User]
-- `/api/user/<int:id>/`
+- `/api/user/<int:user_id>/`
   - `GET`: Get detail of user
     - Request: Empty
     - Response: [User]
@@ -176,7 +176,7 @@ extends integer, and works like enum
   - `POST`: Create a new party
     - Request: name, type, and location of [Party]
     - Response: [Party]
-- `/api/party/<int:id>/`
+- `/api/party/<int:party_id>/`
   - `GET`: Get detail of party
     - Request: Empty
     - Response: [Party]
@@ -190,7 +190,7 @@ extends integer, and works like enum
   - `POST`: Create a new group
     - Request: Empty
     - Response: [Group]
-- `/api/group/<int:id>/`
+- `/api/group/<int:group_id>/`
   - `GET`: Get detail of group
     - Request: Empty
     - Response: [Group]
@@ -207,7 +207,7 @@ extends integer, and works like enum
   - `POST`: Create a new restaurant
     - Request: [Restaurant]
     - Response: [Restaurant]
-- `/api/restaurant/<int:id>/`
+- `/api/restaurant/<int:restaurant_id>/`
   - `GET`: Get detail of restaurant
     - Request: Empty
     - Response: [Restaurant]
@@ -217,6 +217,24 @@ extends integer, and works like enum
   - `DELETE`: Delete restaurant
     - Request: Empty
     - Response: Empty
+- `/api/restaurant/<int:restaurant_id>/menu/`
+  - `GET`: Get list of menu
+    - Request: Empty
+    - Response: list of [Menu]
+  - `POST`: Create a new menu
+    - Request: [Menu]
+    - Response: [Menu]
+- `/api/menu/<int:menu_id>/`
+  - `GET`: Get detail of menu
+    - Request: Empty
+    - Response: [Menu]
+  - `PUT`: Edit menu
+    - Request: [Menu]
+    - Response: [Menu]
+  - `DELETE`: Delete menu
+    - Request: Empty
+    - Response: Empty
+
 
 ### Websocket API
 
