@@ -265,9 +265,18 @@ Command is an action from frontend to backend
 
 Event is an reply from backend to frontend and a communication in-between backend
 
-- Error
-  - `type`: `"error"`
-  - `error`: string
+- InvalidCommandError
+  - `type`: `"error.invalid.command"`
+- InvalidDataError
+  - `type`: `"error.invalid.data"`
+- InvalidPartyError
+  - `type`: `"error.invalid.party"`
+- NotJoinedError
+  - `type`: `"error.not.joined"`
+- AlreadyJoinedError
+  - `type`: `"error.already.joined"`
+- InitiallyNotJoined
+  - `type`: `"initial.not.joined"`
 - PartyJoin
   - `type`: `"party.join"`
   - `user_id`: integer
