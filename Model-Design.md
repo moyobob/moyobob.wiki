@@ -130,7 +130,7 @@ cache key: `party:{id}`
 - phase: [PartyPhase]
 - restaurant: id of [Restaurant] (Nullable)
 - members: list of [User]'s id
-- menus: list of tuple of [User]'s id and [Menu]'s id
+- menus: list of tuple ([Menu]'s id, quantity: integer, list of [User]'s id)
 
 #### PartyPhase
 
@@ -254,12 +254,12 @@ Command is an action from frontend to backend
   - `party_id`: integer
 - MenuAssign
   - `command`: `"menu.assign"`
-  - `user_id`: integer
-  - `menu_id`: integer
+  - `quentity`: integer
+  - `users`: list of integer
 - MenuUnassign
   - `command`: `"menu.unassign"`
-  - `user_id`: integer
-  - `menu_id`: integer
+  - `quentity`: integer
+  - `users`: list of integer
 
 #### Event
 
@@ -285,12 +285,14 @@ Event is an reply from backend to frontend and a communication in-between backen
   - `user_id`: integer
 - MenuAssign
   - `type`: `"menu.assign"`
-  - `user_id`: integer
   - `menu_id`: integer
+  - `quentity`: integer
+  - `users`: list of integer
 - MenuUnassign
   - `type`: `"menu.unassign"`
-  - `user_id`: integer
   - `menu_id`: integer
+  - `quentity`: integer
+  - `users`: list of integer
 - StateUpdate
   - `type`: `"state.update"`
   - `state`: [PartyState]
