@@ -249,17 +249,25 @@ Command is an action from frontend to backend
 - PartyJoin
   - `command`: `"party.join"`
   - `party_id`: integer
+  - Response: StateUpdate
+  - Error: InitiallyNotJoined, InvalidDataError, InvalidPartyError, AlreadyJoinedError
 - PartyLeave
   - `command`: `"party.leave"`
   - `party_id`: integer
+  - Response: Nothing
+  - Error: InvalidDataError, InvalidPartyError, NotJoinedError
 - MenuAssign
   - `command`: `"menu.assign"`
   - `quentity`: integer
   - `users`: list of integer
+  - Response: MenuAssign
+  - Error: InvalidDataError, NotJoinedError, AlreadyAssignedError
 - MenuUnassign
   - `command`: `"menu.unassign"`
   - `quentity`: integer
   - `users`: list of integer
+  - Response: MenuUnassign
+  - Error: InvalidDataError, NotJoinedError, NotAssignedError
 
 #### Event
 
@@ -277,6 +285,10 @@ Event is an reply from backend to frontend and a communication in-between backen
   - `type`: `"error.already.joined"`
 - InitiallyNotJoined
   - `type`: `"initial.not.joined"`
+- NotAssignedError
+  - `type`: `"error.not.assigned"`
+- AlreadyAssignedError
+  - `type`: `"error.already.assigned"`
 - PartyJoin
   - `type`: `"party.join"`
   - `user_id`: integer
