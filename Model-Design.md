@@ -256,20 +256,26 @@ Command is an action from frontend to backend
   - `party_id`: integer
   - Response: Nothing
   - Error: InvalidDataError, InvalidPartyError, NotJoinedError
-- MenuAssign
-  - `command`: `"menu.assign"`
+- MenuCreate
+  - `command`: `"menu.create"`
   - `menu_id`: integer
   - `quantity`: integer
   - `users`: list of integer
-  - Response: MenuAssign
-  - Error: InvalidDataError, NotJoinedError, AlreadyAssignedError
-- MenuUnassign
-  - `command`: `"menu.unassign"`
-  - `menu_id`: integer
+  - Response: MenuCreate
+  - Error: InvalidDataError, NotJoinedError
+- MenuUpdate
+  - `command`: `"menu.update"`
+  - `menu_entry_id`: integer
   - `quantity`: integer
-  - `users`: list of integer
-  - Response: MenuUnassign
-  - Error: InvalidDataError, NotJoinedError, NotAssignedError
+  - `add_user_ids`: list of integer
+  - `remove_user_ids`: list of integer
+  - Response: MenuUpdate
+  - Error: InvalidDataError, NotJoinedError, InvalidMenuEntryError
+- MenuDelete
+  - `command`: `"menu.delete"`
+  - `menu_entry_id`: integer
+  - Response: MenuDelete
+  - Error: InvalidDataError, NotJoinedError, InvalidMenuEntryError
 
 #### Event
 
@@ -281,32 +287,32 @@ Event is an reply from backend to frontend and a communication in-between backen
   - `type`: `"error.invalid.data"`
 - InvalidPartyError
   - `type`: `"error.invalid.party"`
+- InvalidMenuEntryError
+  - `type`: `"error.invalid.menu.entry"`
 - NotJoinedError
   - `type`: `"error.not.joined"`
 - AlreadyJoinedError
   - `type`: `"error.already.joined"`
 - InitiallyNotJoined
   - `type`: `"initial.not.joined"`
-- NotAssignedError
-  - `type`: `"error.not.assigned"`
-- AlreadyAssignedError
-  - `type`: `"error.already.assigned"`
 - PartyJoin
   - `type`: `"party.join"`
   - `user_id`: integer
 - PartyLeave
   - `type`: `"party.leave"`
   - `user_id`: integer
-- MenuAssign
-  - `type`: `"menu.assign"`
+- MenuCreate
+  - `command`: `"menu.create"`
+  - `menu_entry_id`: integer
   - `menu_id`: integer
   - `quantity`: integer
   - `users`: list of integer
-- MenuUnassign
-  - `type`: `"menu.unassign"`
-  - `menu_id`: integer
+- MenuUpdate
+  - `command`: `"menu.update"`
+  - `menu_entry_id`: integer
   - `quantity`: integer
-  - `users`: list of integer
-- StateUpdate
-  - `type`: `"state.update"`
-  - `state`: [PartyState]
+  - `add_user_ids`: list of integer
+  - `remove_user_ids`: list of integer
+- MenuDelete
+  - `command`: `"menu.delete"`
+  - `menu_entry_id`: integer
