@@ -316,3 +316,9 @@ Event is an reply from backend to frontend and a communication in-between backen
 - MenuDelete
   - `command`: `"menu.delete"`
   - `menu_entry_id`: integer
+- StateUpdate
+  - `type`: `"state.update"`
+  - `state`: [PartyState]
+- LeaderChange
+  - `type`: `"leader.change"`
+  - `user_id`: integer
