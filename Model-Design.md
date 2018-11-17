@@ -258,13 +258,15 @@ Command is an action from frontend to backend
   - Error: InvalidDataError, InvalidPartyError, NotJoinedError
 - MenuAssign
   - `command`: `"menu.assign"`
-  - `quentity`: integer
+  - `menu_id`: integer
+  - `quantity`: integer
   - `users`: list of integer
   - Response: MenuAssign
   - Error: InvalidDataError, NotJoinedError, AlreadyAssignedError
 - MenuUnassign
   - `command`: `"menu.unassign"`
-  - `quentity`: integer
+  - `menu_id`: integer
+  - `quantity`: integer
   - `users`: list of integer
   - Response: MenuUnassign
   - Error: InvalidDataError, NotJoinedError, NotAssignedError
@@ -298,12 +300,12 @@ Event is an reply from backend to frontend and a communication in-between backen
 - MenuAssign
   - `type`: `"menu.assign"`
   - `menu_id`: integer
-  - `quentity`: integer
+  - `quantity`: integer
   - `users`: list of integer
 - MenuUnassign
   - `type`: `"menu.unassign"`
   - `menu_id`: integer
-  - `quentity`: integer
+  - `quantity`: integer
   - `users`: list of integer
 - StateUpdate
   - `type`: `"state.update"`
