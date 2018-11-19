@@ -169,7 +169,8 @@ Sprint Report is written by Hyemin Kim
 
 * The overall coverage metric
 
-![img](sprint4_codecov.png)
+![img](sprint4_codecov_1.png)
+![img](sprint4_codecov_2.png)
 
 * The list of classes with lowest coverage: No class. The coverage of every class is 100%.
 
