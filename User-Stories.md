@@ -109,21 +109,32 @@
 1. Then the system fixes the [Restaurant] to our [Party]
 1. And the system leads the [Party]'s state to Choosing Menu
 
-## Choosing Menus
+## Choosing Menus (add a menu)
 
 - As a [Party] member, I want to select a [Menu] for myself
 1. Given that I'm a [Party] member already participating in [Party]
 1. And the [Party] I am participating is in the state of [Choosing Menu]
 1. When I open the [Party Page]
 1. Then the system leads me to [Choosing Menu page]
-1. And the system shows boxes for each menu which has menu name, select box for quantity and OK button.
-1. When I choose a [Menu] and quantity, I click OK button
-1. Then the system shows me assign pop-up
-1. I can assign the menu for myself or friend or all members in the [Party]
-1. When I assign the menu for myself and click OK button
-1. Then the system shows me the present situation which tells me what I choose and how much I have to pay, what other members choose and total amount. 
-1. When all member finish to choose menu, the [Party Leader] ends the state by clicking next state button
-1. And the system leads the [Party]'s state to ordering
+1. The system shows current situation of choosing menu (who assigned what, total bill, charge for me) and Add Menu Button
+1. When I click Add Menu button
+1. The system leads me to Select Menu Page
+1. When I click specific menu and choose quantity by up/down button, and click Choose User button
+1. The system shows pop-up window of party member list
+1. When I click a member or members whom I want to assign the menu and OK button
+1. The system leads me Select Menu Page
+1. When I click Back button
+1. The system leads me [Party Page]
+
+## Choosing Menus (modify an assigned menu)
+
+1. Given that I'm a party member, the party is in the state of [Choosing Menu]
+2. When I open [Party Page]
+3. The system shows current situation of choosing menu(who assigned what, total bill, charge for me) and Add Menu button
+4. When I click specific assigned menu(even if it's assigned to other)
+5. The system shows pop-up window and asks me to modify the quantity(by up/down button) or delete the assigned menu(if that menu is assigned to more than one person, the system shows extra button: 'assign free only for this user')
+6. When I finish modifying the menu and click OK button
+7. The system closes the pop-up
 
 ## After the delivery arrived
 
