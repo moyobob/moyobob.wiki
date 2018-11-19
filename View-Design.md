@@ -59,319 +59,149 @@
 
 ## Components
 
-### 로그인
+### Common
+
+This will be shown in every page.
 
-Sign In (`/sign-in`)
+- Top Bar Component
+- Side Bar Component
 
-유저가 접속 시 자동으로 연결되는 페이지
+#### Top Bar Component
 
-- 이메일
-- 비밀번호
-- 로그인 버튼: 누르면 이메일과 비밀번호를 확인 후, 존재하는 유저이면 [로비]로 이동
-- 회원가입 버튼: 누르면 [회원가입]으로 이동
+Vertical Scrolling should hide this component in mobile landscape.
+- Logo
+- Side Bar Button : when pressed, shows the [Side Bar].
+- My Info Button : when pressed, moves to [User Info].
 
-### 회원가입
+#### Side Bar Component
 
-Sign Up (`/sign-up`)
+Shown when pressing Side Bar Button in [Top Bar] Component.
 
-새로운 유저가 가입하는 페이지
+- Payment List Button : when pressed, moves to [Payment List].
 
-- 이메일
-- 비밀번호
-- 이름
-- 연락 정보
-- 결제 정보
-- 회원가입 버튼: 누르면 이미 존재하는 유저인지 확인한 후, 아닐경우 [로비]로 이동
+### Lobby (`/party`)
 
-### 공통
+The Main Page.
 
-모든 화면에서 공통적으로 표시되어야 할 요소들
+- Party List : Shows the party already joined at top. Clicking on a [Party] in the list moves to corresponding [Party].
+  - Party Info
+    - Party Name
+    - Group Name
+    - Number of Participants
+    - Current State
+    - etc ([Specification](Specification.md#팟))
+  - Make Party Button : when pressed, moves to [Create Party].
 
-- [상단바]
-- [좌측바]
+#### Create Party (`/party/create`)
 
-#### 상단바
+Can create [Party].
 
-Top Bar Component
+- Party Name
+- Party Characteristic
+  - Public
+  - Protected
+  - Private
+- Group Name : should hide when [Party] is public
+- Place to Eat
+- Restaurant : Optional, [Party] starts with status [Selecting Menu] when provided
+- etc ([Specification](Specification.md#팟))
+- Submit Button : when pressed, creates a [Party], and moves to [the page of that Party](#Party).
 
-모바일 화면에서는 아래로 스크롤시 숨겨진다.
-- 로고
-- 좌측바 버튼: 누르면 [좌측바]으로 이동
-- 내 정보: 누르면 [내 정보]로 이동
+### Party (`/party/:id`)
 
-#### 좌측바
+Provides the main features such as choosing menus. Different infos are shown with respect to participation status and party status.
 
-Side Bar Component
+- Shows regardless of participation status
+  - Party Name
+  - Group Name
+  - Number of Participants
+  - Restaurant Chosen: if not chosen, blank
+  - etc
+  - Lobby Button : pressing this button won't leave the party
+  - Leave Button
+    - when pressed before the party is in `Select Menu` status, clear any information related to user;
+    - when pressed after the party is in `Ordered`, leave the party with the history of party and payment information, and the payment information can be shown in [Payment List] Page.
+- Not Participating
+  - Clicking the Party in the Lobby changes the participation status to Participating
+- Participating: when participating, shows the corresponding component.
+  - [Selecting Restaurant]
+  - [Selecting Menu]
+  - [Ordering]
+  - [Ordered]
+  - [Payment]
+  - [End]
 
-좌측 상단의 서랍 버튼을 눌러 볼 수 있다.
-- 그룹 목록: 누르면 [그룹 목록]으로 이동
-- 음식점 목록: 누르면 [음식점 목록]으로 이동
-- 결제 정보 목록: 누르면 [결제 정보 목록]로 이동
+#### Selecting Restaurant Component
 
-### 로비
+- Search Restaurant : search with restaurant name and/or restaurant category.
+  - Search Button : when pressed, moves to [Restaurant List]
+- List of Selected Restaurant : most voted top
+  - Pressing the restaurant votes for that restaurant.
+  - Proceed Button : shown only to Party Leader, when pressed, restaurant selection is complete and moves to [Selecting Menu]
 
-Lobby Component (`/party`)
+#### Selecting Menu Component
 
-메인 페이지
+- User List : Users and their menus are shown, and mine should be the top. Pressing my list moves to [Menu List].
+  - User Name
+  - Menu : if no menus are chosen, shows the ? icon
+  - Proceed Button : When every user presses the Proceed Button then the party status changes to [Ordering]
 
-- 팟 목록: 공개 팟이나 내가 속한 그룹의 팟만 팟 목록에 표시된다. 이미 참가 중인 팟이 있으면 맨 위에 표시된다. 목록에 있는 팟을 누르면 해당하는 [팟]으로 이동된다.
-  - 팟 정보
-    - 팟의 이름
-    - 팟이 속한 그룹의 이름
-    - 참가자 수
-    - 현재 상태
-    - 등 ([스펙](Specification.md#팟) 참조)
-  - 팟 만들기: 누르면 [팟 추가]로 이동
+#### Ordering Component
 
-#### 로비 리스트
+- Payment Info
+  - Users' name and price are shown for each menu
+- Phone number for restaurant
+- Ordered Button : shown only to Party Leader, when pressed, moves to [Ordered]
 
-LobbyListItem Component
+#### Ordered Component
 
-로비에 나열되는 각 파티들의 컴포넌트
+- A message is shown to notify that the order is complete.
+- Expected Time : Party Leader can put this. If not put, not shown.
+- Payment Complete : shown only to Party Leader, when pressed, User List is shown, and selecting who paid for the meal moves to [Payment].
 
-#### 팟 추가
+#### Payment Component
 
-PartyCreate Component (`/party/create`)
+Shows the required amount of money to pay.
 
-로비의 하위 화면
+- how much one should pay
+- the person who paid for the meal
+- the means to pay the bill
+  - Account Number etc; retrieved from user info or can register when the case is the user registered only for this party.
+- menu one picked and the price
 
-팟을 생성할 수 있다.
+### Menu List
 
-팟을 생성하기 위해 필요한 정보들을 받는 input으로 이루어진다.
+Every user can select his or her menu.
 
-- 팟 이름
-- 종류
-  - 공개
-  - 그룹 공개
-  - 비공개
-- 속한 그룹의 이름 (공개 그룹일 경우 입력받지 않음)
-- 열리는 장소
-- 음식점: 미리 정할 경우, 미리 정하면 팟이 `메뉴 선정` 상태에서 시작
-- 등 ([스펙](Specification.md#팟) 참조)
-- 만들기 버튼
-  - 만들기 버튼을 누르면 팟이 생성되고 [생성된 팟에 해당하는 페이지](#팟)으로 이동된다.
+- List of chosen menu
+  - Pressing menu assigns oneself to the menu.
+- Add Menu Button
+  - when pressed, shows the list of all menus of the restaurant.
+  - Selecting one or more menus, selecting assignees (can be none) and pressing Add Button adds the menu with corresponding information.
 
-### 팟
+### User Info (`/user/:username`)
 
-PartyComponent (`/party/:id`)
+Shows or modifies user information.
 
-팟에 참가하여 음식을 시켜먹는 메인 feature가 되는 페이지
+- Name
+- E-mail
+- Contact Info
+- Payment Info
+- Modify Button
 
-참가 상태와 팟의 상태에 따라 표시할 내용이 바뀐다.
+### Restaurant List Component
 
-- 상태에 관계 없이 표시되는 것들
-  - 팟 이름
-  - 팟이 속한 그룹의 이름
-  - 참가자 수
-  - 선택된 음식점: 선택되지 않았다면 공란
-  - 등
-  - 로비 버튼
-    - 팟에 속해있는 상태가 유지된다.
-  - 나가기 버튼
-    - `메뉴 선정` 상태 까지는 나가기 버튼을 누르면 아무런 정보도 남지 않고 팟에서 나가진다.
-    - `주문 중` 상태 부터는 나가기 버튼을 누르면 팟에서 나가지지만, 팟에 참가했다는 사실과 결제 정보는 기록되고 [결제 정보] 페이지에서 내가 내야할 돈을 확인할 수 있다.
-- 참가 전: 이 팟에 참가하기 전
-  - 로비에서 팟을 누르면 `참가 후` 상태로 이동
-- 참가 후: 팟에 참가한 후, 팟의 상태에 따라 다른 컴포넌트를 표시한다.
-  - [음식점 선정]
-  - [메뉴 선정]
-  - [주문]
-  - [주문 완료]
-  - [수금]
-  - [종료]
+List all restaurants or search for the specific restaurant.
 
-#### 음식점 선정
+- Search Bar
+- Search Button
+- List of Restaurants
+  - Restaurant Name
+  - Restaurant Category
 
-Selecting Restaurant Component
+### Payment List (`/payment`)
 
-- 음식점 검색: 음식점 이름과 카테고리로 검색할 수 있다.
-  - 검색 버튼: 누르면 [음식점 목록] 화면으로 이동
-- 선택된 음식점 목록: 가장 많은 사람이 선택한 음식점 순으로 정렬
-  - 음식점을 누르면 해당 음식점에 투표할 수 있다.
-  - 확정 버튼: 팟장만 볼 수 있고, 누르면 음식점이 확정되고 `메뉴 선정` 상태로 이동
+Shows every payment one made, either should pay or should be paid.
 
-#### 메뉴 선정
-
-Selecting Menu Component
-
-- 유저 목록: 유저들과 각자 고른 메뉴가 격자형으로 표시되고, 내 항목이 가장 처음에 배치. 내 항목을 눌러 [메뉴 목록] 화면으로 이동
-  - 유저 이름
-  - 메뉴: 고른 메뉴가 없다면 ? 아이콘
-  - 확정 버튼: 각 유저들이 전부 확정 버튼을 누르면 `주문` 상태로 이동
-
-#### 주문
-
-Ordering Component
-
-- 선택된 메뉴들의 합산
-  - 각 메뉴 당 선택한 유저의 이름과 가격이 표시된다.
-- 음식점의 전화번호
-- 주문 완료 버튼: 팟장만 볼 수 있고, 누르면 `주문 완료` 상태로 이동
-
-#### 주문 완료
-
-Ordered Component
-
-- 주문이 완료되었으므로 기다려 달라는 메세지가 나온다.
-- 예상 남은 시간: 팟장이 입력할 수 있다. 입력하지 않았다면 뜨지 않는다.
-- 결제 완료 버튼: 팟장만 볼 수 있다.
-- 누르면 유저 목록이 뜨고, 도착했을 때 결제한 사람을 고르면 `수금` 상태로 이동
-
-#### 수금
-
-Payment Component
-
-결제가 완료된 후 각 유저의 수금 정보가 표시된다.
-
-- 내가 내야하는 돈
-- 내가 선택한 메뉴와 가격
-- 결제한 사람
-- 결제한 사람에게 돈을 전달할 수 있는 수단
-  - 계좌 번호 등: 유저 정보에서 가져올 수도 있고, 이 팟 만을 위해 결제한 유저가 등록할 수 있다.
-- 모든 유저가 나가기 버튼을 눌러 나가면 `종료` 상태로 이동
-
-#### 종료
-
-End
-
-- 팟이 종료되지만, 모든 수금이 resolve될 때 까지 팟의 정보는 보존된다.
-
-### 메뉴 목록
-
-Menu List
-
-각 유저가 메뉴를 고를 수 있는 화면
-
-- 선택된 메뉴 목록
-  - 목록에서 메뉴를 누르면 자신을 assign 할 수 있다.
-- 메뉴 추가하기 버튼
-  - 누르면 현재 음식점의 메뉴들이 나온다.
-  - 메뉴를 한개 또는 여러개 선택하고, 이 메뉴에 assign될 사람들을 선택하거나 공란으로 둔 채 추가하기 버튼을 누르면 선택된 메뉴 목록에 추가된다.
-
-### 내 정보
-
-User Information (`/user/:username`)
-
-나의 정보를 보고 수정할 수 있는 페이지
-
-- 이름
-- 이메일
-- 연락 정보
-- 결제 정보
-- 수정 버튼
-
-### 그룹 목록
-
-Group List (`/group`)
-
-내가 속한 그룹의 목록과 공개된 그룹의 목록을 보고 새 그룹을 만들 수 있는 페이지
-
-- 그룹 찾기: 이름으로 공개 그룹을 찾을 수 있다.
-  - 검색 버튼: 누르면 입력된 이름에 따라 검색된 그룹 목록이 표시된다.
-- 그룹 목록: 내가 속한 그룹이 맨 위에 표시되고, 밑에 공개된 그룹 목록이 표시된다. 목록에 있는 그룹을 누르면 해당하는 [그룹]으로 이동된다.
-- 그룹 생성 버튼: 누르면 [그룹 추가]로 이동
-
-### 그룹
-
-Group (`/group/:id`)
-
-그룹의 정보를 보고 수정할 수 있는 화면
-
-- 이름
-- 설명
-- 그룹에 속한 유저
-- 그룹장
-- 등 ([스펙](Specification.md#그룹) 참조)
-- 그룹 수정 버튼: 이 그룹의 그룹장만 볼 수 있다. 누르면 [그룹 수정]으로 이동
-
-#### 그룹 수정
-
-Edit Group (`/group/:id/edit`)
-
-그룹의 정보를 수정할 수 있는 화면
-
-[그룹 추가]와 비슷한 구성
-
-### 그룹 추가
-
-Create Group (`/group/create`)
-
-새 그룹을 만들 수 있는 화면
-
-그룹을 생성하기 위해 필요한 정보들을 받는 input으로 이루어진다.
-
-- 그룹 이름
-- 종류
-  - 공개
-  - 비공개
-- 등 ([스펙](Specification.md#그룹) 참조)
-- 만들기 버튼
-  - 만들기 버튼을 누르면 그룹이 생성되고 [생성된 그룹에 해당하는 페이지](#그룹)으로 이동된다.
-
-### 음식점 목록
-
-Restaurant List Component
-
-음식점들의 목록을 표시한다. [좌측바]과 [음식점 선정]에서 접근가능하다.
-
-- [좌측바]에서 접근 시: (`/restaurant')
-  - 모여밥에 등록된 음식점의 목록을 보고 추가, 수정할 수 있는 페이지
-    - 카테고리
-    - 음식점 목록: 목록에서 음식점을 누르면 해당하는 [음식점]으로 이동
-    - 음식점 추가 버튼: 누르면 [음식점 추가]로 이동
-
-- [음식점 선정]에서 접근 시: (`/party/:id`)
-  - 검색된 음식점의 목록을 표시하고, 각 음식점의 메뉴를 볼 수 있는 페이지
-
-### 음식점
-
-Restaurant (`/restaurant/:id`)
-
-음식점의 정보를 보고 수정할 수 있는 화면
-
-- 이름
-- 전화번호
-- 메뉴 목록
-  - 이름
-  - 가격
-- 등 ([스펙](Specification.md#음식점) 참조)
-- 수정 버튼: 누르면 [음식점 수정]으로 이동
-
-#### 음식점 수정
-
-Edit Restaurant (`/restaurant/:id/edit`)
-
-음식점의 정보를 수정할 수 있는 화면
-
-[음식점 추가]와 비슷한 구성
-
-- 메뉴 삭제 버튼: 각 메뉴 앞에 있어 누르면 메뉴가 삭제된다.
-- 메뉴 추가 버튼: 누르면 메뉴를 추가하는 화면으로 이동
-
-수정 버튼을 누르면 서비스 관리자에게 음식점 추가 요청이 날아간다. 이후 이전 [음식점]으로 이동
-
-### 음식점 추가
-
-Create Restaurant (`/restaurant/create`)
-
-음식점을 추가할 수 있는 화면
-
-음식점을 생성하기 위해 필요한 정보들을 받는 input으로 이루어진다.
-
-- 음식점 이름
-- 전화번호
-- 카테고리
-- 등 ([스펙](Specification.md#음식점) 참조)
-- 만들기 버튼
-  - 만들기 버튼을 누르면 서비스 관리자에게 음식점 추가 요청이 날아간다. 이후 [음식점 목록]으로 이동
-
-### 결제 정보
-
-Payment List (`/payment`)
-
-팟이 종료되었어도 결제한 사람에게 내지 못한 돈과 내가 결제하고 나서 수금해야 하는 돈을 모아서 보여주는 페이지
-
-- 내야할 돈 목록
-  - 내야할 사람의 결제 정보와 금액을 합산해서 보여준다.
-- 받아야할 돈 목록
-  - 받아야 할 사람의 연락 정보와 금액을 합산해서 보여준다.
+- Should Pay : shows every payment with the information of the same receiver merged.
+- Should be Paid : shows every payment with the information of the same sender merged.
