@@ -154,9 +154,9 @@ Sprint Report is written by Hyemin Kim
 
   * Component Dependency Graph : Hyunsuk Choo
 
-* User Story : Hyemin Kim
+  ![img](frontend-component-dependency.png)
 
-    ![img](frontend-component-dependency.png)
+* User Story : Hyemin Kim
 
 * Design & Planning update : Yeonghyeon Kim
 
