@@ -172,7 +172,7 @@ Sprint Report is written by Hyemin Kim
 ![img](sprint4_codecov_1.png)
 ![img](sprint4_codecov_2.png)
 
-* The list of classes with lowest coverage: No class. The coverage of every class is 100%.
+* The list of classes with lowest coverage: auth.guard.ts
 
 https://github.com/swsnu/swpp18-team5/releases/tag/sprint4
 
