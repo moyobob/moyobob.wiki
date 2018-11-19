@@ -156,7 +156,7 @@ Sprint Report is written by Hyemin Kim
 
 * User Story : Hyemin Kim
 
-    ![img](https://github.com/swsnu/swpp18-team5/tree/master/doc/design-and-planning/frontend-component-dependency.png)
+    ![img](/Users/ChooHyunSuk/Downloads/frontend-component-dependency.png)
 
 * Design & Planning update : Yeonghyeon Kim
 
