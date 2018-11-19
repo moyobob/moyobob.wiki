@@ -136,7 +136,7 @@
 6. When I finish modifying the menu and click OK button
 7. The system closes the pop-up
 
-## Finishing Choosing Menu state - Party Leader *
+## Finishing Choosing Menu state - Party Leader
 
 - As a Party Leader, I want to finish [Choosing Menu] state, so that the [Party] moves on to the next state
 
