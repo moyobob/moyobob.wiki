@@ -82,7 +82,7 @@
 1. Then the other people open Moyobob
 1. And they join the [Party]
 
-## Joining a Party(Group Opened) * 
+## Joining a Group-Opened Party 
 
 - As a [Group] member, I want to join a [Party], so that I can eat delivery food with them 
 
