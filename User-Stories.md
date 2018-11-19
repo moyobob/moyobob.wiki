@@ -136,6 +136,17 @@
 6. When I finish modifying the menu and click OK button
 7. The system closes the pop-up
 
+## Finishing Choosing Menu state - Party Leader *
+
+- As a Party Leader, I want to finish [Choosing Menu] state, so that the [Party] moves on to the next state
+
+1. Given that I'm a [Party Leader]
+2. And the [Party] is in the state of [Choosing Menu], and it seems that every [Party] member finished choosing menu
+3. When I open [Party Page]
+4. The system shows Prev state button(only for [Party Leader]), Next State button(only for [Party Leader]) and current situation of choosing menu, Add Menu button
+5. When I click the Next State button
+6. The system change [Party] state to [Ordering State] and update [Party Page] for corresponding state
+
 ## After the delivery arrived
 
 - As a [Party Leader], I want to inform to the system that the meal has arrived and designate a [User] who paid for the meal.
