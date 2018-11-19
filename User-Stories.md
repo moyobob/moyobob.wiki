@@ -124,8 +124,8 @@
 1. When I click a member or members whom I want to assign the menu and OK button
 1. The system leads me Select Menu Page
 1. When I click Back button
-1. The system leads me [Party Page]
-[ErrorCase] If I choose wrong menu or just want to select another menu, I can cancel it in PartyPage(not MenuListPage). 
+1. The system leads me [Party Page]   
+[ErrorCase] If I choose wrong menu. or just want to select another menu, I can cancel it in PartyPage(not MenuListPage). 
 
 ## Choosing Menus (modify an assigned menu)
 
@@ -147,7 +147,7 @@
 3. When I open [Party Page]
 4. The system shows Prev state button(only for [Party Leader]), Next State button(only for [Party Leader]) and current situation of choosing menu, Add Menu button
 5. When I click the Next State button
-6. The system change [Party] state to [Ordering State] and update [Party Page] for corresponding state
+6. The system change [Party] state to [Ordering State] and update [Party Page] for corresponding state  
 [ErrorCase] If I click Next State button too early, I can click prev state button to goback the page.
 
 ## After the delivery arrived
