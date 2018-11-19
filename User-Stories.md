@@ -129,6 +129,7 @@
 
 ## Choosing Menus (modify an assigned menu)
 
+- As a [Party] member, I want to modify an assigend [Menu] 
 1. Given that I'm a party member, the party is in the state of [Choosing Menu]
 2. When I open [Party Page]
 3. The system shows current situation of choosing menu(who assigned what, total bill, charge for me) and Add Menu button
