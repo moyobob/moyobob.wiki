@@ -260,7 +260,7 @@ Command is an action from frontend to backend
   - `command`: `"menu.create"`
   - `menu_id`: integer
   - `quantity`: integer
-  - `users`: list of integer
+  - `user_ids`: list of integer
   - Response: MenuCreate
   - Error: InvalidDataError, NotJoinedError
 - MenuUpdate
@@ -306,7 +306,7 @@ Event is an reply from backend to frontend and a communication in-between backen
   - `menu_entry_id`: integer
   - `menu_id`: integer
   - `quantity`: integer
-  - `users`: list of integer
+  - `user_ids`: list of integer
 - MenuUpdate
   - `command`: `"menu.update"`
   - `menu_entry_id`: integer
