@@ -266,16 +266,20 @@ Command is an action from frontend to backend
 - RestaurantVote
   - `command`: `"restaurant.vote"`
   - `restaurant_id`: integer
+  - Response: RestaurantVote
+  - Error: InvalidDataError, NotJoinedError, InvalidRestaurantError
 - RestaurantUnvote
   - `command`: `"restaurant.unvote"`
   - `restaurant_id`: integer
+  - Response: RestaurantUnvote
+  - Error: InvalidDataError, NotJoinedError, NotVotedError, InvalidRestaurantError
 - MenuCreate
   - `command`: `"menu.create"`
   - `menu_id`: integer
   - `quantity`: integer
   - `user_ids`: list of integer
   - Response: MenuCreate
-  - Error: InvalidDataError, NotJoinedError
+  - Error: InvalidDataError, NotJoinedError, InvalidMenuError
 - MenuUpdate
   - `command`: `"menu.update"`
   - `menu_entry_id`: integer
@@ -300,6 +304,10 @@ Event is an reply from backend to frontend and a communication in-between backen
   - `type`: `"error.invalid.data"`
 - InvalidPartyError
   - `type`: `"error.invalid.party"`
+- InvalidRestaurantError
+  - `type`: `"error.invalid.restaurant"`
+- InvalidMenuError
+  - `type`: `"error.invalid.menu"`
 - InvalidMenuEntryError
   - `type`: `"error.invalid.menu.entry"`
 - NotJoinedError
