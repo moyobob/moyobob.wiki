@@ -13,6 +13,7 @@
 - [In Cache](#in-cache)
   - [PartyState](#partystate)
     - [PartyPhase](#partyphase)
+    - [MenuEntries](#menuentries)
 - [API](#api)
   - [RESTful API](#restful-api)
   - [Websocket API](#websocket-api)
@@ -32,6 +33,7 @@
 [In Cache]: #in-cache
 [PartyState]: #partystate
 [PartyPhase]: #partyphase
+[MenuEntries]: #menuentries
 [API]: #api
 [RESTful API]: #restful-api
 [Websocket API]: #websocket-api
@@ -128,9 +130,10 @@ cache key: `party:{id}`
 
 - id: integer, same as [Party]'s id
 - phase: [PartyPhase]
-- restaurant: id of [Restaurant] (Nullable)
-- members: list of [User]'s id
-- menus: list of tuple ([Menu]'s id, quantity: integer, list of [User]'s id)
+- restaurant_id: id of [Restaurant] (Nullable)
+- restaurant_votes: list of tuple ([Restaurant]'s id, votes: integer)
+- member_ids: list of [User]'s id
+- menu_entries: [MenuEntries]
 
 #### PartyPhase
 
@@ -142,6 +145,10 @@ extends integer, and works like enum
   - `2`: Ordering
   - `3`: Ordered
   - `4`: PaymentAndCollection
+
+#### MenuEntries
+
+list of tuple (id: integer, [Menu]'s id, quantity: integer, list of [User]'s id)
 
 ## API
 
@@ -256,6 +263,12 @@ Command is an action from frontend to backend
   - `party_id`: integer
   - Response: Nothing
   - Error: InvalidDataError, InvalidPartyError, NotJoinedError
+- RestaurantVote
+  - `command`: `"restaurant.vote"`
+  - `restaurant_id`: integer
+- RestaurantUnvote
+  - `command`: `"restaurant.unvote"`
+  - `restaurant_id`: integer
 - MenuCreate
   - `command`: `"menu.create"`
   - `menu_id`: integer
@@ -301,20 +314,26 @@ Event is an reply from backend to frontend and a communication in-between backen
 - PartyLeave
   - `type`: `"party.leave"`
   - `user_id`: integer
+- RestaurantVote
+  - `type`: `"restaurant.vote"`
+  - `restaurant_id`: integer
+- RestaurantUnvote
+  - `type`: `"restaurant.unvote"`
+  - `restaurant_id`: integer
 - MenuCreate
-  - `command`: `"menu.create"`
+  - `type`: `"menu.create"`
   - `menu_entry_id`: integer
   - `menu_id`: integer
   - `quantity`: integer
   - `user_ids`: list of integer
 - MenuUpdate
-  - `command`: `"menu.update"`
+  - `type`: `"menu.update"`
   - `menu_entry_id`: integer
   - `quantity`: integer
   - `add_user_ids`: list of integer
   - `remove_user_ids`: list of integer
 - MenuDelete
-  - `command`: `"menu.delete"`
+  - `type`: `"menu.delete"`
   - `menu_entry_id`: integer
 - StateUpdate
   - `type`: `"state.update"`
