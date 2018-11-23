@@ -279,7 +279,7 @@ Command is an action from frontend to backend
   - `quantity`: integer
   - `user_ids`: list of integer
   - Response: MenuCreate
-  - Error: InvalidDataError, NotJoinedError, InvalidMenuError
+  - Error: InvalidDataError, NotJoinedError, InvalidMenuError, InvalidUserError
 - MenuUpdate
   - `command`: `"menu.update"`
   - `menu_entry_id`: integer
@@ -287,7 +287,7 @@ Command is an action from frontend to backend
   - `add_user_ids`: list of integer
   - `remove_user_ids`: list of integer
   - Response: MenuUpdate
-  - Error: InvalidDataError, NotJoinedError, InvalidMenuEntryError
+  - Error: InvalidDataError, NotJoinedError, InvalidMenuEntryError, InvalidUserError
 - MenuDelete
   - `command`: `"menu.delete"`
   - `menu_entry_id`: integer
@@ -302,6 +302,8 @@ Event is an reply from backend to frontend and a communication in-between backen
   - `type`: `"error.invalid.command"`
 - InvalidDataError
   - `type`: `"error.invalid.data"`
+- InvalidUserError
+  - `type`: `"error.invalid.user"`
 - InvalidPartyError
   - `type`: `"error.invalid.party"`
 - InvalidRestaurantError
@@ -314,6 +316,8 @@ Event is an reply from backend to frontend and a communication in-between backen
   - `type`: `"error.not.joined"`
 - AlreadyJoinedError
   - `type`: `"error.already.joined"`
+- NotVotedError
+  - `type`: `"error.not.voted"`
 - InitiallyNotJoined
   - `type`: `"initial.not.joined"`
 - PartyJoin
