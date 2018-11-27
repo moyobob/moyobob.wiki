@@ -263,16 +263,11 @@ Command is an action from frontend to backend
   - `party_id`: integer
   - Response: Nothing
   - Error: InvalidDataError, InvalidPartyError, NotJoinedError
-- RestaurantVote
-  - `command`: `"restaurant.vote"`
+- RestaurantVoteToggle
+  - `command`: `"restaurant.vote.toggle"`
   - `restaurant_id`: integer
-  - Response: RestaurantVote
+  - Response: RestaurantVote, RestaurantUnvote
   - Error: InvalidDataError, NotJoinedError, InvalidRestaurantError
-- RestaurantUnvote
-  - `command`: `"restaurant.unvote"`
-  - `restaurant_id`: integer
-  - Response: RestaurantUnvote
-  - Error: InvalidDataError, NotJoinedError, NotVotedError, InvalidRestaurantError
 - MenuCreate
   - `command`: `"menu.create"`
   - `menu_id`: integer
@@ -316,8 +311,6 @@ Event is an reply from backend to frontend and a communication in-between backen
   - `type`: `"error.not.joined"`
 - AlreadyJoinedError
   - `type`: `"error.already.joined"`
-- NotVotedError
-  - `type`: `"error.not.voted"`
 - InitiallyNotJoined
   - `type`: `"initial.not.joined"`
 - PartyJoin
