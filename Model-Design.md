@@ -131,7 +131,7 @@ cache key: `party:{id}`
 - id: integer, same as [Party]'s id
 - phase: [PartyPhase]
 - restaurant_id: id of [Restaurant] (Nullable)
-- restaurant_votes: list of tuple ([Restaurant]'s id, votes: integer)
+- restaurant_votes: list of tuple ([User]'s id, [Restaurant]'s id)
 - member_ids: list of [User]'s id
 - menu_entries: [MenuEntries]
 
