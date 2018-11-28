@@ -263,6 +263,24 @@ Command is an action from frontend to backend
   - `party_id`: integer
   - Response: Nothing
   - Error: InvalidDataError, InvalidPartyError, NotJoinedError
+- ToChoosingMenu
+  - `command`: `"to.choosing.menu"`
+  - `restaurant_id`: integer
+  - Response: StateUpdate
+  - Error: InvalidDataError, NotJoinedError, InvalidRestaurantError
+- ToOrdering
+  - `command`: `"to.ordering"`
+  - Response: StateUpdate
+  - Error: InvalidDataError, NotJoinedError
+- ToOrdered
+  - `command`: `"to.ordered"`
+  - Response: StateUpdate
+  - Error: InvalidDataError, NotJoinedError
+- ToPayment
+  - `command`: `"to.payment"`
+  - `paid_user_id`: integer
+  - Response: StateUpdate
+  - Error: InvalidDataError, NotJoinedError, InvalidUserError
 - RestaurantVoteToggle
   - `command`: `"restaurant.vote.toggle"`
   - `restaurant_id`: integer
