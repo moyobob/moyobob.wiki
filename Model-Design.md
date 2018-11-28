@@ -329,6 +329,8 @@ Event is an reply from backend to frontend and a communication in-between backen
   - `type`: `"error.not.joined"`
 - AlreadyJoinedError
   - `type`: `"error.already.joined"`
+- NotAuthorizedError
+  - `type`: `"error.not.authorized"`
 - InitiallyNotJoined
   - `type`: `"initial.not.joined"`
 - PartyJoin
