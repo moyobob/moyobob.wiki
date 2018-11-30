@@ -10,6 +10,8 @@
   - [Restaurant](#restaurant)
   - [Menu](#menu)
   - [PaymentInformation](#paymentinformation)
+  - [Payment](#payment)
+  - [PartyRecord](#partyrecord)
 - [In Cache](#in-cache)
   - [PartyState](#partystate)
     - [PartyPhase](#partyphase)
@@ -30,6 +32,8 @@
 [Restaurant]: #restaurant
 [Menu]: #menu
 [PaymentInformation]: #paymentinformation
+[Payment]: #payment
+[PartyRecord]: #partyrecord
 [In Cache]: #in-cache
 [PartyState]: #partystate
 [PartyPhase]: #partyphase
@@ -117,6 +121,28 @@ extends Enum
 - phone_number: string (Nullable)
 - bank: string (Nullable)
 - account: string (Nullable)
+
+### Payment
+
+- user: ForeignKey of [User]
+- paid_user: ForeignKey of [User]
+- menu: ForeignKey of [Menu]
+- price: IntegerField
+- resolved: BooleanField
+- party_record: ForeignKey of [PartyRecord]
+
+### PartyRecord
+
+- name: CharField
+- type: SmallIntegerField
+- location: CharField
+- leader: ForeignKey of [User]
+- since: DateTimeField
+- until: DateTimeField
+- members: ManyToManyField of [User]
+- restaurant: ForeignKey of [Restaurant]
+- paid_user: ForeignKey of [User]
+- payments: related name of [Payment]
 
 ## In Cache
 
@@ -242,6 +268,18 @@ list of tuple (id: integer, [Menu]'s id, quantity: integer, list of [User]'s id)
   - `DELETE`: Delete menu
     - Request: Empty
     - Response: Empty
+- `/api/party_records/`
+  - `GET`: Get list of the user's party records
+    - Request: Empty
+    - Response: list of [PartyRecord]
+- `/api/payments/`
+  - `GET`: Get list of the user's unresolved payments
+    - Request: Empty
+    - Response: list of [Payment]
+- `/api/collections/`
+  - `GET`: Get list of the user's unresolved collections
+    - Request: Empty
+    - Response: list of [Payment]
 
 
 ### Websocket API
