@@ -280,7 +280,10 @@ list of tuple (id: integer, [Menu]'s id, quantity: integer, list of [User]'s id)
   - `GET`: Get list of the user's unresolved collections
     - Request: Empty
     - Response: list of [Payment]
-
+- `/api/resolve_payment/<int:payment_id>/`
+  - `GET`: Resolve the payment if the user is the paid user of the payment
+    - Request: Empty
+    - Response: Empty
 
 ### Websocket API
 
