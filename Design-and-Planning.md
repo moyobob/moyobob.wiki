@@ -12,6 +12,7 @@ version 4.0
 - 3.0 2018-11-19 - Sprint 4
 - 4.0 2018-12-03 - Sprint 5
   - Deployment Architecture has been updated
+  - Backend Design Detail has been updated
 
 ## System Architecture
 
