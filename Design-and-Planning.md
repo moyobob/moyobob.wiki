@@ -3,17 +3,15 @@
 Design and Planning Document
 
 2018-12-03,
-version 3.0
+version 4.0
 
 ## Revisions
 
 - 1.0 2018-10-22 - initial document :tada:
 - 2.0 2018-11-05 - Sprint 3
-  - Model Design has been updated
-  - View Design has been updated
-- 3.0 2018-12-03 - Sprint 5
+- 3.0 2018-11-19 - Sprint 4
+- 4.0 2018-12-03 - Sprint 5
   - Deployment Architecture has been updated
-  - Changed parts are marked as <span style="color:blue">blue</span>
 
 ## System Architecture
 
@@ -49,7 +47,7 @@ We decided to show information like party status, which needs to interact and be
 
 ## Design Detail
 
-### <span style="color:blue">Frontend Design Detail</span>
+### Frontend Design Detail
 
 ![View Design](view-design.png)
 
@@ -202,7 +200,7 @@ Shows every payment one made, either should pay or should be paid.
 - Should Pay : shows every payment with the information of the same receiver merged.
 - Should be Paid : shows every payment with the information of the same sender merged.
 
-## <span style="color:blue">Backend Design Detail</span>
+## Backend Design Detail
 
 [Model Design](Model-Design.md)
 
