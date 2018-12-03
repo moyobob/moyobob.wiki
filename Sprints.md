@@ -234,16 +234,22 @@ Sprint Report is written by Hyunsuk Choo
 
 ![img](sprint5_codecov_1.png)
 ![img](sprint5_codecov_2.png)
+![img](sprint5_codecov_3.png)
+![img](sprint5_codecov_4.png)
 
 * The list of classes with lowest coverage: auth.guard.ts, party.service.ts, websocket.service.ts
 
-* SSL Test
+## Deployment
+
+#### https://www.moyobob.me
+
+#### SSL Test
 
 ![img](sprint5_SSL.png)
 
-We disabled HSTS just for now, because this is not final release yet, so we cannot know whether we should change API endpoints.
+#### HSTS
 
-moyobob.me
+We disabled HSTS just for now, because this is not final release yet, so we cannot know whether we should change API endpoints.
 
 Sprint Report is written by Hyunsuk Choo
 
