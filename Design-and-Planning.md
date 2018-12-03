@@ -2,8 +2,8 @@
 
 Design and Planning Document
 
-2018-11-05,
-version 2.0
+2018-12-03,
+version 3.0
 
 ## Revisions
 
@@ -11,7 +11,9 @@ version 2.0
 - 2.0 2018-11-05 - Sprint 3
   - Model Design has been updated
   - View Design has been updated
-  - Chagned parts are marked as <span style="color:blue">blue</span>
+- 3.0 2018-12-03 - Sprint 5
+  - Deployment Architecture has been updated
+  - Changed parts are marked as <span style="color:blue">blue</span>
 
 ## System Architecture
 
@@ -22,9 +24,8 @@ version 2.0
 - Docker and docker-compose for deploying
   - Easy to deploy
 
-- [Guinicorn](https://github.com/benoitc/gunicorn) for WSGI
-  - Zero configuration
-  - Small and fast
+- [Uvicorn](https://github.com/encode/uvicorn) for WSGI
+  - Supports Websocket
 
 - [Caddy](https://caddyserver.com/) for Web Server
   - Easy configuration
