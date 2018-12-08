@@ -1,26 +1,26 @@
 # Model Design
 
 - [In DB](#in-db)
-  - [User](#user)
-  - [Party](#party)
-    - [PartyType](#partytype)
-  - [Group](#group)
-    - [GroupType](#grouptype)
-    - [GroupPublicity](#grouppublicity)
-  - [Restaurant](#restaurant)
-  - [Menu](#menu)
-  - [PaymentInformation](#paymentinformation)
-  - [Payment](#payment)
-  - [PartyRecord](#partyrecord)
+    - [User](#user)
+    - [Party](#party)
+        - [PartyType](#partytype)
+    - [Group](#group)
+        - [GroupType](#grouptype)
+        - [GroupPublicity](#grouppublicity)
+    - [Restaurant](#restaurant)
+    - [Menu](#menu)
+    - [PaymentInformation](#paymentinformation)
+    - [Payment](#payment)
+    - [PartyRecord](#partyrecord)
 - [In Cache](#in-cache)
-  - [PartyState](#partystate)
-    - [PartyPhase](#partyphase)
-    - [MenuEntries](#menuentries)
+    - [PartyState](#partystate)
+        - [PartyPhase](#partyphase)
+        - [MenuEntries](#menuentries)
 - [API](#api)
-  - [RESTful API](#restful-api)
-  - [Websocket API](#websocket-api)
-    - [Command](#command)
-    - [Event](#event)
+    - [RESTful API](#restful-api)
+    - [Websocket API](#websocket-api)
+        - [Command](#command)
+        - [Event](#event)
 
 [In DB]: #in-db
 [User]: #user
@@ -383,9 +383,11 @@ Event is an reply from backend to frontend and a communication in-between backen
   - `user_id`: integer
 - RestaurantVote
   - `type`: `"restaurant.vote"`
+  - `user_id`: integer
   - `restaurant_id`: integer
 - RestaurantUnvote
   - `type`: `"restaurant.unvote"`
+  - `user_id`: integer
   - `restaurant_id`: integer
 - MenuCreate
   - `type`: `"menu.create"`
