@@ -1,26 +1,26 @@
 # Model Design
 
 - [In DB](#in-db)
-    - [User](#user)
-    - [Party](#party)
-        - [PartyType](#partytype)
-    - [Group](#group)
-        - [GroupType](#grouptype)
-        - [GroupPublicity](#grouppublicity)
-    - [Restaurant](#restaurant)
-    - [Menu](#menu)
-    - [PaymentInformation](#paymentinformation)
-    - [Payment](#payment)
-    - [PartyRecord](#partyrecord)
+  - [User](#user)
+  - [Party](#party)
+    - [PartyType](#partytype)
+  - [Group](#group)
+    - [GroupType](#grouptype)
+    - [GroupPublicity](#grouppublicity)
+  - [Restaurant](#restaurant)
+  - [Menu](#menu)
+  - [PaymentInformation](#paymentinformation)
+  - [Payment](#payment)
+  - [PartyRecord](#partyrecord)
 - [In Cache](#in-cache)
-    - [PartyState](#partystate)
-        - [PartyPhase](#partyphase)
-        - [MenuEntries](#menuentries)
+  - [PartyState](#partystate)
+    - [PartyPhase](#partyphase)
+    - [MenuEntries](#menuentries)
 - [API](#api)
-    - [RESTful API](#restful-api)
-    - [Websocket API](#websocket-api)
-        - [Command](#command)
-        - [Event](#event)
+  - [RESTful API](#restful-api)
+  - [Websocket API](#websocket-api)
+    - [Command](#command)
+    - [Event](#event)
 
 [In DB]: #in-db
 [User]: #user
@@ -309,32 +309,32 @@ Command is an action from frontend to backend
   - `command`: `"to.choosing.menu"`
   - `restaurant_id`: integer
   - Response: StateUpdate
-  - Error: InvalidDataError, NotJoinedError, InvalidRestaurantError
+  - Error: InvalidDataError, NotJoinedError, InvalidRestaurantError, CommandNotAllowedError
 - ToOrdering
   - `command`: `"to.ordering"`
   - Response: StateUpdate
-  - Error: InvalidDataError, NotJoinedError
+  - Error: InvalidDataError, NotJoinedError, CommandNotAllowedError
 - ToOrdered
   - `command`: `"to.ordered"`
   - Response: StateUpdate
-  - Error: InvalidDataError, NotJoinedError
+  - Error: InvalidDataError, NotJoinedError, CommandNotAllowedError
 - ToPayment
   - `command`: `"to.payment"`
   - `paid_user_id`: integer
   - Response: StateUpdate
-  - Error: InvalidDataError, NotJoinedError, InvalidUserError
+  - Error: InvalidDataError, NotJoinedError, InvalidUserError, CommandNotAllowedError
 - RestaurantVoteToggle
   - `command`: `"restaurant.vote.toggle"`
   - `restaurant_id`: integer
   - Response: RestaurantVote, RestaurantUnvote
-  - Error: InvalidDataError, NotJoinedError, InvalidRestaurantError
+  - Error: InvalidDataError, NotJoinedError, InvalidRestaurantError, CommandNotAllowedError
 - MenuCreate
   - `command`: `"menu.create"`
   - `menu_id`: integer
   - `quantity`: integer
   - `user_ids`: list of integer
   - Response: MenuCreate
-  - Error: InvalidDataError, NotJoinedError, InvalidMenuError, InvalidUserError
+  - Error: InvalidDataError, NotJoinedError, InvalidMenuError, InvalidUserError, CommandNotAllowedError
 - MenuUpdate
   - `command`: `"menu.update"`
   - `menu_entry_id`: integer
@@ -342,12 +342,12 @@ Command is an action from frontend to backend
   - `add_user_ids`: list of integer
   - `remove_user_ids`: list of integer
   - Response: MenuUpdate
-  - Error: InvalidDataError, NotJoinedError, InvalidMenuEntryError, InvalidUserError
+  - Error: InvalidDataError, NotJoinedError, InvalidMenuEntryError, InvalidUserError, CommandNotAllowedError
 - MenuDelete
   - `command`: `"menu.delete"`
   - `menu_entry_id`: integer
   - Response: MenuDelete
-  - Error: InvalidDataError, NotJoinedError, InvalidMenuEntryError
+  - Error: InvalidDataError, NotJoinedError, InvalidMenuEntryError, CommandNotAllowedError
 
 #### Event
 
@@ -373,6 +373,8 @@ Event is an reply from backend to frontend and a communication in-between backen
   - `type`: `"error.already.joined"`
 - NotAuthorizedError
   - `type`: `"error.not.authorized"`
+- CommandNotAllowedError
+  - `type`: `"error.command.not.allowed"`
 - InitiallyNotJoined
   - `type`: `"initial.not.joined"`
 - PartyJoin
