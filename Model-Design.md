@@ -309,20 +309,20 @@ Command is an action from frontend to backend
   - `command`: `"to.choosing.menu"`
   - `restaurant_id`: integer
   - Response: StateUpdate
-  - Error: InvalidDataError, NotJoinedError, InvalidRestaurantError, CommandNotAllowedError
+  - Error: InvalidDataError, NotJoinedError, InvalidRestaurantError, CommandNotAllowedError, NotAuthorizedError
 - ToOrdering
   - `command`: `"to.ordering"`
   - Response: StateUpdate
-  - Error: InvalidDataError, NotJoinedError, CommandNotAllowedError
+  - Error: InvalidDataError, NotJoinedError, CommandNotAllowedError, NotAuthorizedError
 - ToOrdered
   - `command`: `"to.ordered"`
   - Response: StateUpdate
-  - Error: InvalidDataError, NotJoinedError, CommandNotAllowedError
+  - Error: InvalidDataError, NotJoinedError, CommandNotAllowedError, NotAuthorizedError
 - ToPayment
   - `command`: `"to.payment"`
   - `paid_user_id`: integer
   - Response: StateUpdate
-  - Error: InvalidDataError, NotJoinedError, InvalidUserError, CommandNotAllowedError
+  - Error: InvalidDataError, NotJoinedError, InvalidUserError, CommandNotAllowedError, NotAuthorizedError
 - RestaurantVoteToggle
   - `command`: `"restaurant.vote.toggle"`
   - `restaurant_id`: integer
@@ -348,6 +348,10 @@ Command is an action from frontend to backend
   - `menu_entry_id`: integer
   - Response: MenuDelete
   - Error: InvalidDataError, NotJoinedError, InvalidMenuEntryError, CommandNotAllowedError
+- MenuConfirmToggle
+  - `command`: `"menu.confirm.toggle"`
+  - Response: MenuConfirm, MenuUnconfirm
+  - Error: NotJoinedError, CommandNotAllowedError
 
 #### Event
 
@@ -369,10 +373,10 @@ Event is an reply from backend to frontend and a communication in-between backen
   - `type`: `"error.invalid.menu.entry"`
 - NotJoinedError
   - `type`: `"error.not.joined"`
-- AlreadyJoinedError
-  - `type`: `"error.already.joined"`
 - NotAuthorizedError
   - `type`: `"error.not.authorized"`
+- AlreadyJoinedError
+  - `type`: `"error.already.joined"`
 - CommandNotAllowedError
   - `type`: `"error.command.not.allowed"`
 - InitiallyNotJoined
@@ -406,6 +410,12 @@ Event is an reply from backend to frontend and a communication in-between backen
 - MenuDelete
   - `type`: `"menu.delete"`
   - `menu_entry_id`: integer
+- MenuConfirm
+  - `type`: `"menu.confirm"`
+  - `user_id`: integer
+- MenuUnconfirm
+  - `type`: `"menu.unconfirm"`
+  - `user_id`: integer
 - StateUpdate
   - `type`: `"state.update"`
   - `state`: [PartyState]
