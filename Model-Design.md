@@ -161,6 +161,7 @@ cache key: `party:{id}`
 - member_ids: list of [User]'s id
 - paid_user_id: id of [User] (Nullable)
 - menu_entries: [MenuEntries]
+- menu_confirmed_user_ids: list of [User]'s id
 
 #### PartyPhase
 
