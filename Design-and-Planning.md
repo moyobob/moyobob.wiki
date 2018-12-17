@@ -20,12 +20,11 @@ version 4.0
 
 ![Deployment Architecture](deployment-architecture.png)
 
-- Docker and docker-compose for deploying
+- Docker and Docker-Compose for deploying
   - Easy to deploy
-
-- [Uvicorn](https://github.com/encode/uvicorn) for WSGI
+  - Easy to scale (can be scale up with Docker Swarm)
+- [Uvicorn](https://github.com/encode/uvicorn) for WSGI and ASGI
   - Supports Websocket
-
 - [Caddy](https://caddyserver.com/) for Web Server
   - Easy configuration
   - Automatic HTTPS
@@ -36,6 +35,7 @@ version 4.0
 
 - Websocket with [Django Channels](https://channels.readthedocs.io/en/latest/)
 - Cache with [Redis](https://redis.io/)
+- DB with [PostgreSQL](https://www.postgresql.org/)
 
 We decided to show information like party status, which needs to interact and be notified to users as they change the information, using Websocket and Cache.
 
