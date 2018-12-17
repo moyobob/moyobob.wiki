@@ -23,7 +23,8 @@ version 4.0
 - Docker and Docker-Compose for deploying
   - Easy to deploy
   - Easy to scale (can be scale up with Docker Swarm)
-- [Uvicorn](https://github.com/encode/uvicorn) for WSGI and ASGI
+- [Uvicorn](https://github.com/encode/uvicorn) for ASGI
+  - Blazing Fast ASGI Server
   - Supports Websocket
 - [Caddy](https://caddyserver.com/) for Web Server
   - Easy configuration
