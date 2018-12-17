@@ -306,6 +306,10 @@ Command is an action from frontend to backend
   - `party_id`: integer
   - Response: Nothing
   - Error: InvalidDataError, InvalidPartyError, NotJoinedError
+- PartyDelete
+  - `command`: `"party.delete"`
+  - Response: PartyDelete
+  - Error: NotJoinedError, NotAuthorizedError
 - ToChoosingMenu
   - `command`: `"to.choosing.menu"`
   - `restaurant_id`: integer
@@ -388,6 +392,8 @@ Event is an reply from backend to frontend and a communication in-between backen
 - PartyLeave
   - `type`: `"party.leave"`
   - `user_id`: integer
+- PartyDelete
+  - `type`: `"party.delete"`
 - RestaurantVote
   - `type`: `"restaurant.vote"`
   - `user_id`: integer
