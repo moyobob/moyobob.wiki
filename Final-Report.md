@@ -83,7 +83,7 @@ _Image Here_
 
 
 ## Lessons learned & Conclusion
-- Yeonghyeon Kim:  
+- Yeonghyeon Kim: I mostly learned in this class how to use GitHub - branching, committing to other than `master`, and resolving merge conflicts - to collaborate with others. Furthermore, before taking this course, I always developed Web services using vanilla js and pure css. I no longer fear the use of frameworks such as Angular and Django. On a side note: Angular testing was *way too* sophisticated to suit for one-semester course.
 - Hyemin Kim: It was beneficial because I was able to experience developing a service in collaboration. I was also able to learn a lot from testing and fixing bugs. It would have been more helpful it there was a process of receiving feedback from real user of our service. 
 - Hyunsuk Choo: 
 - Kangwook Lee: 
