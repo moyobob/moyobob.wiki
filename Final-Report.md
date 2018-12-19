@@ -1,8 +1,15 @@
 # Eat with Moybob!
+> Team 5: Yeonghyeon Kim, Hyemin Kim, Hyunsuk Choo, Kangwook Lee
 
 ## Abstract & Motivation
 
 Every day in the SNU CSE club room, some problems happen repeatedly. Those are about ordering food delivery. Nearby student restaurants are not popular, so many students eat delivery food. They used to say, ‘I want somebody to develop for our mealtimes’. So we did. **_Moyobob_ will be a wonderful service for everyone who would like to eat delivery foods together. It will make the procedure more convenient and efficient.**
+
+## Related Work
+- SimpleRemittanceApp (e.g.Toss, KakaoPay)
+  - differentiated by giving functions for organizing people and decision making(choosing restaurant, menu).
+- DeliveryApp (e.g.Yogiyo, Baemin)
+  - differentiated by giving functions for organizing people and collecting a bill.
 
 ## System Architecture
 
@@ -74,8 +81,9 @@ Every day in the SNU CSE club room, some problems happen repeatedly. Those are a
 
 _Image Here_
 
-## Future Work
 
-1. Link with messenger like Slack and KakaoTalk
-1. Add review of restaurant and menu feature
-1. Improve service design
+## Lessons learned and conclusion
+- Yeonghyeon Kim:  
+- Hyemin Kim: It was beneficial because I was able to experience developing a service in collaboration. I was also able to learn a lot from testing and fixing bugs. It would have been more helpful it there was a process of receiving feedback from real user of our service. 
+- Hyunsuk Choo: 
+- Kangwook Lee: 
