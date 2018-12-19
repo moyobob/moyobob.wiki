@@ -87,7 +87,7 @@ Sprint Report is written by Yeonghyeon Kim.
     *  LobbyListItemComponent: Hyunsuk Choo
     *  PartyComponent(in progress) : Hyemin Kim
 
-    ![img](sprint3_component_dependency.png)
+    ![img](img/sprint3/component-dependency.png)
 
 
 
@@ -98,11 +98,11 @@ Sprint Report is written by Yeonghyeon Kim.
 * Tool: CircleCI, Codecov
 * view of the test progress using CircleCI 
 
-![img](sprint3_circleCI.png)
+![img](img/sprint3/circleci.png)
 
 * The overall coverage metric
 
-![img](sprint3_codecov.png)
+![img](img/sprint3/codecov.png)
 
 * The list of classes with lowest coverage: No class. The coverage of every class is 100%.
 
@@ -154,7 +154,7 @@ Sprint Report is written by Hyemin Kim
 
   * Component Dependency Graph : Hyunsuk Choo
 
-  ![img](sprint4_component_dependency.png)
+  ![img](img/sprint4/component-dependency.png)
 
 * User Story : Hyemin Kim
 
@@ -165,12 +165,12 @@ Sprint Report is written by Hyemin Kim
 * Tool: CircleCI, Codecov
 * view of the test progress using CircleCI 
 
-![img](sprint4_circleCI.png)
+![img](img/sprint4/circleci.png)
 
 * The overall coverage metric
 
-![img](sprint4_codecov_1.png)
-![img](sprint4_codecov_2.png)
+![img](img/sprint4/codecov-1.png)
+![img](img/sprint4/codecov-2.png)
 
 * The list of classes with lowest coverage: auth.guard.ts
 
@@ -228,14 +228,14 @@ Sprint Report is written by Hyunsuk Choo
 * Tool: CircleCI, Codecov
 * view of the test progress using CircleCI 
 
-![img](sprint5_circleCI.png)
+![img](img/sprint5/circleci.png)
 
 * The overall coverage metric
 
-![img](sprint5_codecov_1.png)
-![img](sprint5_codecov_2.png)
-![img](sprint5_codecov_3.png)
-![img](sprint5_codecov_4.png)
+![img](img/sprint5/codecov-1.png)
+![img](img/sprint5/codecov-2.png)
+![img](img/sprint5/codecov-3.png)
+![img](img/sprint5/codecov-4.png)
 
 * The list of classes with lowest coverage: auth.guard.ts, party.service.ts, websocket.service.ts
 
@@ -245,7 +245,7 @@ Sprint Report is written by Hyunsuk Choo
 
 #### SSL Test
 
-![img](sprint5_SSL.png)
+![img](img/sprint5/ssl-test.png)
 
 #### HSTS
 

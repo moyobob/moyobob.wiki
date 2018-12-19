@@ -17,7 +17,7 @@ Every day in the SNU CSE club room, some problems happen repeatedly. Those are a
 
 ### Deployment Architecture
 
-![Deployemnt Architecture](deployment-architecture.png)
+![Deployemnt Architecture](img/deployment-architecture.png)
 
 1. Docker and Docker-Compose for deploying
     - Easy to deploy
@@ -46,7 +46,7 @@ _Image Here_
 
 ### Backend Architecture
 
-![Backend Architecture](backend-architecture.png)
+![Backend Architecture](img/backend-architecture.png)
 
 1. Websocket with Django Channels
 1. Cache with Redis
@@ -54,7 +54,7 @@ _Image Here_
 
 ### Frontend Architecture
 
-![Frontend Architecture](frontend-architecture.png)
+![Frontend Architecture](img/frontend-architecture.png)
 
 1. Websocket with rsjs
 1. Angular's Service-Component System

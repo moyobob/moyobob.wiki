@@ -52,4 +52,4 @@ Web service __Moyobob__ aims to offer services that ease the procedure of gather
 
 ## User Interface Requirements
 
-![View Design](view-design.png)
+![View Design](img/view-design.png)

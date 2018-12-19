@@ -18,7 +18,7 @@ version 4.0
 
 ### Deployment Architecture
 
-![Deployment Architecture](deployment-architecture.png)
+![Deployment Architecture](img/deployment-architecture.png)
 
 - Docker and Docker-Compose for deploying
   - Easy to deploy
@@ -32,7 +32,7 @@ version 4.0
 
 ### Backend Architecture
 
-![Backend Architecture](backend-architecture.png)
+![Backend Architecture](img/backend-architecture.png)
 
 - Websocket with [Django Channels](https://channels.readthedocs.io/en/latest/)
 - Cache with [Redis](https://redis.io/)
@@ -42,7 +42,7 @@ We decided to show information like party status, which needs to interact and be
 
 ### Frontend Architecture
 
-![Frontend Architecture](frontend-architecture.png)
+![Frontend Architecture](img/frontend-architecture.png)
 
 - Websocket with rxjs
 - Angular's Service-Component system
@@ -51,7 +51,7 @@ We decided to show information like party status, which needs to interact and be
 
 ### Frontend Design Detail
 
-![View Design](view-design.png)
+![View Design](img/view-design.png)
 
 ## Components
 
