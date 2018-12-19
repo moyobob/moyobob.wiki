@@ -1,17 +1,8 @@
 # Eat with Moybob!
 
-## Introduction
+## Abstract & Motivation
 
-Every day in the SNU CSE club room, some problems happen repeatedly. Those are about ordering food delivery. Nearby student restaurants are not popular, so many students eat delivery food. They used to say, ‘I want somebody to develop for our mealtimes’. So we did. Moyobob will be a wonderful service for everyone who would like to eat delivery foods together.
-
-## Key Features
-
-1. Organizing party
-    - Party is an unit of people who want to eat together (e.g. CSE club room supper Chinese food party).
-1. Decision making
-    - Each party has five phases: ChoosingRestaurant, ChoosingMenu, Ordering, Ordered, PaymentAndCollection.
-1. Collecting a bill
-    - User can check the list of how much to give or receive.
+Every day in the SNU CSE club room, some problems happen repeatedly. Those are about ordering food delivery. Nearby student restaurants are not popular, so many students eat delivery food. They used to say, ‘I want somebody to develop for our mealtimes’. So we did. **_Moyobob_ will be a wonderful service for everyone who would like to eat delivery foods together. It will make the procedure more convenient and efficient.**
 
 ## System Architecture
 
