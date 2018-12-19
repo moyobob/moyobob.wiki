@@ -82,7 +82,7 @@ Every day in the SNU CSE club room, some problems happen repeatedly. Those are a
 _Image Here_
 
 
-## Lessons learned and conclusion
+## Lessons learned & Conclusion
 - Yeonghyeon Kim:  
 - Hyemin Kim: It was beneficial because I was able to experience developing a service in collaboration. I was also able to learn a lot from testing and fixing bugs. It would have been more helpful it there was a process of receiving feedback from real user of our service. 
 - Hyunsuk Choo: 
