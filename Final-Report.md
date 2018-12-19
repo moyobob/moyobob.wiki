@@ -61,9 +61,19 @@ _Image Here_
 
 ## Testing
 
-_Image Here_
+### Continuous Integration
 
-- Test Tool: CircleCI & Codecov
+![CircleCI](img/final/circleci.png)
+
+- Automated testing & building on every push
+- Seperated Frontend and Backend testing
+
+### Code Coverage
+
+![Codecov](img/final/codecov.png)
+
+- Tracking code and branch coverage with Codecov
+- Coverage report is uploaded by CircleCI automatically
 
 ## User Interface
 
