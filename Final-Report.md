@@ -79,11 +79,23 @@ Every day in the SNU CSE club room, some problems happen repeatedly. Those are a
 
 ## User Interface
 
-_Image Here_
-
+<table>
+  <tr>
+    <th><img src="img/final/ui/sign-in.png" /></th>
+    <th><img src="img/final/ui/lobby.png" /></th>
+    <th><img src="img/final/ui/create-party.png" /></th>
+    <th><img src="img/final/ui/restaurant.png" /></th>
+  </tr>
+  <tr>
+    <th><img src="img/final/ui/menu.png" /></th>
+    <th><img src="img/final/ui/ordering.png" /></th>
+    <th><img src="img/final/ui/ordered.png" /></th>
+    <th><img src="img/final/ui/payment.png" /></th>
+  </tr>
+</table>
 
 ## Lessons learned & Conclusion
 - Yeonghyeon Kim: I mostly learned in this class how to use GitHub - branching, committing to other than `master`, and resolving merge conflicts - to collaborate with others. Furthermore, before taking this course, I always developed Web services using vanilla js and pure css. I no longer fear the use of frameworks such as Angular and Django. On a side note: Angular testing was *way too* sophisticated to suit for one-semester course.
 - Hyemin Kim: It was beneficial because I was able to experience developing a service in collaboration. I was also able to learn a lot from testing and fixing bugs. It would have been more helpful it there was a process of receiving feedback from real user of our service. 
 - Hyunsuk Choo: 
-- Kangwook Lee: 
+- Kangwook Lee: It was my first time to collaborating with others to build a real running service. And I have great time with practicing sysadmin jobs such as deploying with Docker, managing AWS EC2 Spot instance, setting DNS with Cloudflare, etc. If I have more time and money, I could have set up more server and orchestrated with Docker Swarm.
